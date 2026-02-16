@@ -1,0 +1,2013 @@
+[
+  {
+    "permission": "android.permission.ACCESS_CHECKIN_PROPERTIES",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.ACCESS_COARSE_LOCATION",
+    "risk_type": "Location Tracking Over-Privilege",
+    "severity": "high",
+    "description": "Access to device location; unnecessary access can enable tracking.",
+    "recommendations": [
+      "Deny or limit precise location.",
+      "Use approximate location if available.",
+      "Check background location use and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "OsmAnd",
+      "HERE WeGo",
+      "Magic Earth",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.ACCESS_FINE_LOCATION",
+    "risk_type": "Location Tracking Over-Privilege",
+    "severity": "high",
+    "description": "Access to device location; unnecessary access can enable tracking.",
+    "recommendations": [
+      "Deny or limit precise location.",
+      "Use approximate location if available.",
+      "Check background location use and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "OsmAnd",
+      "HERE WeGo",
+      "Magic Earth",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.ACCESS_LOCATION_EXTRA_COMMANDS",
+    "risk_type": "Location Tracking Over-Privilege",
+    "severity": "high",
+    "description": "Access to device location; unnecessary access can enable tracking.",
+    "recommendations": [
+      "Deny or limit precise location.",
+      "Use approximate location if available.",
+      "Check background location use and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "OsmAnd",
+      "HERE WeGo",
+      "Magic Earth",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.ACCESS_NETWORK_STATE",
+    "risk_type": "Network Communication Risk",
+    "severity": "medium",
+    "description": "Internet/network access; can be used for telemetry or data exfiltration.",
+    "recommendations": [
+      "Use firewall/monitoring to watch outbound connections.",
+      "Limit internet access for apps that can work offline.",
+      "Review privacy policy and telemetry practices."
+    ],
+    "replacement_apps": [
+      "Firefox",
+      "Brave",
+      "DuckDuckGo Browser"
+    ]
+  },
+  {
+    "permission": "android.permission.ACCESS_NOTIFICATION_POLICY",
+    "risk_type": "Telemetry & Notification Risk",
+    "severity": "medium",
+    "description": "Telemetry or notification policy access that impacts privacy.",
+    "recommendations": [
+      "Review what telemetry is sent off-device.",
+      "Limit Do Not Disturb controls to trusted apps.",
+      "Revoke notification policy access if misused."
+    ],
+    "replacement_apps": [
+      "System Battery Settings",
+      "System Notification settings"
+    ]
+  },
+  {
+    "permission": "android.permission.ACCESS_WIFI_STATE",
+    "risk_type": "Network Communication Risk",
+    "severity": "medium",
+    "description": "Internet/network access; can be used for telemetry or data exfiltration.",
+    "recommendations": [
+      "Use firewall/monitoring to watch outbound connections.",
+      "Limit internet access for apps that can work offline.",
+      "Review privacy policy and telemetry practices."
+    ],
+    "replacement_apps": [
+      "Firefox",
+      "Brave",
+      "DuckDuckGo Browser"
+    ]
+  },
+  {
+    "permission": "android.permission.ACCOUNT_MANAGER",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "com.android.voicemail.permission.ADD_VOICEMAIL",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BATTERY_STATS",
+    "risk_type": "Telemetry & Notification Risk",
+    "severity": "medium",
+    "description": "Telemetry or notification policy access that impacts privacy.",
+    "recommendations": [
+      "Review what telemetry is sent off-device.",
+      "Limit Do Not Disturb controls to trusted apps.",
+      "Revoke notification policy access if misused."
+    ],
+    "replacement_apps": [
+      "System Battery Settings",
+      "System Notification settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "risk_type": "Highly Privileged Accessibility Risk",
+    "severity": "high",
+    "description": "Accessibility or IME privileges that can read or control input/screen.",
+    "recommendations": [
+      "Enable accessibility services only for trusted apps.",
+      "Audit service behavior and disable if suspicious.",
+      "Prefer built-in accessibility features."
+    ],
+    "replacement_apps": [
+      "Gboard",
+      "OpenBoard",
+      "System Accessibility",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_APPWIDGET",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_CARRIER_MESSAGING_SERVICE",
+    "risk_type": "Carrier Privilege Risk",
+    "severity": "critical",
+    "description": "Carrier-specific high privilege for messaging/network control.",
+    "recommendations": [
+      "Only carrier or vendor-signed apps should have these.",
+      "Do not install random apps that claim carrier privileges.",
+      "Use official carrier apps for messaging/network functions."
+    ],
+    "replacement_apps": [
+      "Carrier apps",
+      "Vendor apps",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_CARRIER_SERVICES",
+    "risk_type": "Carrier Privilege Risk",
+    "severity": "critical",
+    "description": "Carrier-specific high privilege for messaging/network control.",
+    "recommendations": [
+      "Only carrier or vendor-signed apps should have these.",
+      "Do not install random apps that claim carrier privileges.",
+      "Use official carrier apps for messaging/network functions."
+    ],
+    "replacement_apps": [
+      "Carrier apps",
+      "Vendor apps",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_CHOOSER_TARGET_SERVICE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_CONDITION_PROVIDER_SERVICE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_DEVICE_ADMIN",
+    "risk_type": "Device Administration Risk",
+    "severity": "high",
+    "description": "Device admin privileges that can enforce policies or wipe devices.",
+    "recommendations": [
+      "Use enterprise MDM for device admin needs.",
+      "Remove device admin from unused apps.",
+      "Only trust known device management vendors."
+    ],
+    "replacement_apps": [
+      "Microsoft Intune",
+      "Google Device Policy",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_DREAM_SERVICE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_INCALL_SERVICE",
+    "risk_type": "Call/Telephony Risk",
+    "severity": "high",
+    "description": "Telephony-related access that can expose or manipulate call behavior.",
+    "recommendations": [
+      "Use system dialer for call functions.",
+      "Deny privileged call permissions for unknown apps.",
+      "Monitor and audit outgoing calls."
+    ],
+    "replacement_apps": [
+      "Google Phone",
+      "Signal",
+      "Truecaller",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_INPUT_METHOD",
+    "risk_type": "Highly Privileged Accessibility Risk",
+    "severity": "high",
+    "description": "Accessibility or IME privileges that can read or control input/screen.",
+    "recommendations": [
+      "Enable accessibility services only for trusted apps.",
+      "Audit service behavior and disable if suspicious.",
+      "Prefer built-in accessibility features."
+    ],
+    "replacement_apps": [
+      "Gboard",
+      "OpenBoard",
+      "System Accessibility",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_MIDI_DEVICE_SERVICE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_NFC_SERVICE",
+    "risk_type": "NFC Interaction Risk",
+    "severity": "medium",
+    "description": "NFC operations which may interact with payment or tag data.",
+    "recommendations": [
+      "Use vendor wallet apps for payments.",
+      "Disable NFC when not needed.",
+      "Grant only to trusted NFC apps."
+    ],
+    "replacement_apps": [
+      "Google Pay",
+      "Samsung Wallet",
+      "NFC Tools"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+    "risk_type": "Highly Privileged Accessibility Risk",
+    "severity": "high",
+    "description": "Accessibility or IME privileges that can read or control input/screen.",
+    "recommendations": [
+      "Enable accessibility services only for trusted apps.",
+      "Audit service behavior and disable if suspicious.",
+      "Prefer built-in accessibility features."
+    ],
+    "replacement_apps": [
+      "Gboard",
+      "OpenBoard",
+      "System Accessibility",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_PRINT_SERVICE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_QUICK_SETTINGS_TILE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_REMOTEVIEWS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_SCREENING_SERVICE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_TELECOM_CONNECTION_SERVICE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_TEXT_SERVICE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_TV_INPUT",
+    "risk_type": "Platform Service Binding Risk",
+    "severity": "medium",
+    "description": "Binding to platform-level services; relevant for specialized apps.",
+    "recommendations": [
+      "Use vendor/platform apps for these services.",
+      "Grant only on relevant device types (TV/VR).",
+      "Avoid enabling for unrelated apps."
+    ],
+    "replacement_apps": [
+      "Vendor apps",
+      "System apps"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_VOICE_INTERACTION",
+    "risk_type": "Platform Service Binding Risk",
+    "severity": "medium",
+    "description": "Binding to platform-level services; relevant for specialized apps.",
+    "recommendations": [
+      "Use vendor/platform apps for these services.",
+      "Grant only on relevant device types (TV/VR).",
+      "Avoid enabling for unrelated apps."
+    ],
+    "replacement_apps": [
+      "Vendor apps",
+      "System apps"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_VPN_SERVICE",
+    "risk_type": "Network Traffic Redirection Risk",
+    "severity": "high",
+    "description": "VPN or traffic redirection capability that can intercept all device traffic.",
+    "recommendations": [
+      "Install only trusted VPNs.",
+      "Review VPN privacy policy and server locations.",
+      "Revoke VPN permissions if suspicious."
+    ],
+    "replacement_apps": [
+      "ProtonVPN",
+      "Mullvad VPN",
+      "Windscribe",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_VR_LISTENER_SERVICE",
+    "risk_type": "Platform Service Binding Risk",
+    "severity": "medium",
+    "description": "Binding to platform-level services; relevant for specialized apps.",
+    "recommendations": [
+      "Use vendor/platform apps for these services.",
+      "Grant only on relevant device types (TV/VR).",
+      "Avoid enabling for unrelated apps."
+    ],
+    "replacement_apps": [
+      "Vendor apps",
+      "System apps"
+    ]
+  },
+  {
+    "permission": "android.permission.BIND_WALLPAPER",
+    "risk_type": "Platform Service Binding Risk",
+    "severity": "medium",
+    "description": "Binding to platform-level services; relevant for specialized apps.",
+    "recommendations": [
+      "Use vendor/platform apps for these services.",
+      "Grant only on relevant device types (TV/VR).",
+      "Avoid enabling for unrelated apps."
+    ],
+    "replacement_apps": [
+      "Vendor apps",
+      "System apps"
+    ]
+  },
+  {
+    "permission": "android.permission.BLUETOOTH",
+    "risk_type": "Bluetooth Communication Risk",
+    "severity": "medium",
+    "description": "Bluetooth control or scanning which can reveal or pair devices.",
+    "recommendations": [
+      "Disable Bluetooth when not needed.",
+      "Grant only to apps that require pairing.",
+      "Monitor paired devices regularly."
+    ],
+    "replacement_apps": [
+      "System Bluetooth",
+      "Bluetooth Auto Connect",
+      "nRF Connect"
+    ]
+  },
+  {
+    "permission": "android.permission.BLUETOOTH_ADMIN",
+    "risk_type": "Bluetooth Communication Risk",
+    "severity": "medium",
+    "description": "Bluetooth control or scanning which can reveal or pair devices.",
+    "recommendations": [
+      "Disable Bluetooth when not needed.",
+      "Grant only to apps that require pairing.",
+      "Monitor paired devices regularly."
+    ],
+    "replacement_apps": [
+      "System Bluetooth",
+      "Bluetooth Auto Connect",
+      "nRF Connect"
+    ]
+  },
+  {
+    "permission": "android.permission.BLUETOOTH_PRIVILEGED",
+    "risk_type": "Bluetooth Communication Risk",
+    "severity": "medium",
+    "description": "Bluetooth control or scanning which can reveal or pair devices.",
+    "recommendations": [
+      "Disable Bluetooth when not needed.",
+      "Grant only to apps that require pairing.",
+      "Monitor paired devices regularly."
+    ],
+    "replacement_apps": [
+      "System Bluetooth",
+      "Bluetooth Auto Connect",
+      "nRF Connect"
+    ]
+  },
+  {
+    "permission": "android.permission.BODY_SENSORS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BROADCAST_PACKAGE_REMOVED",
+    "risk_type": "Package/Shortcut Notification Risk",
+    "severity": "low",
+    "description": "Permissions related to package lifecycle or launcher shortcuts.",
+    "recommendations": [
+      "Use system launcher and avoid apps that spam shortcuts.",
+      "Revoke shortcut permissions for untrusted apps.",
+      "Manage shortcuts via launcher settings."
+    ],
+    "replacement_apps": [
+      "System Launcher",
+      "Nova Launcher"
+    ]
+  },
+  {
+    "permission": "android.permission.BROADCAST_SMS",
+    "risk_type": "SMS/Message Risk",
+    "severity": "high",
+    "description": "Access to SMS/MMS which may allow interception or sending of messages.",
+    "recommendations": [
+      "Restrict SMS permissions to default messaging apps.",
+      "Use SMS Retriever APIs for OTPs instead of reading SMS.",
+      "Monitor outgoing SMS and billing."
+    ],
+    "replacement_apps": [
+      "Messages by Google",
+      "Signal",
+      "QKSMS",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BROADCAST_STICKY",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.BROADCAST_WAP_PUSH",
+    "risk_type": "SMS/Message Risk",
+    "severity": "high",
+    "description": "Access to SMS/MMS which may allow interception or sending of messages.",
+    "recommendations": [
+      "Restrict SMS permissions to default messaging apps.",
+      "Use SMS Retriever APIs for OTPs instead of reading SMS.",
+      "Monitor outgoing SMS and billing."
+    ],
+    "replacement_apps": [
+      "Messages by Google",
+      "Signal",
+      "QKSMS",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.CALL_PHONE",
+    "risk_type": "Call/Telephony Risk",
+    "severity": "high",
+    "description": "Telephony-related access that can expose or manipulate call behavior.",
+    "recommendations": [
+      "Use system dialer for call functions.",
+      "Deny privileged call permissions for unknown apps.",
+      "Monitor and audit outgoing calls."
+    ],
+    "replacement_apps": [
+      "Google Phone",
+      "Signal",
+      "Truecaller",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.CALL_PRIVILEGED",
+    "risk_type": "Call/Telephony Risk",
+    "severity": "high",
+    "description": "Telephony-related access that can expose or manipulate call behavior.",
+    "recommendations": [
+      "Use system dialer for call functions.",
+      "Deny privileged call permissions for unknown apps.",
+      "Monitor and audit outgoing calls."
+    ],
+    "replacement_apps": [
+      "Google Phone",
+      "Signal",
+      "Truecaller",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.CAMERA",
+    "risk_type": "Camera Abuse Risk",
+    "severity": "high",
+    "description": "Access to the camera; if unused it may indicate potential hidden photo/video capture.",
+    "recommendations": [
+      "Deny camera permission when not needed.",
+      "Use system indicators to detect camera usage.",
+      "Prefer audited/open-source camera apps."
+    ],
+    "replacement_apps": [
+      "Open Camera",
+      "Google Camera",
+      "Simple Camera",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.CAPTURE_AUDIO_OUTPUT",
+    "risk_type": "Audio Surveillance Risk",
+    "severity": "high",
+    "description": "Microphone or audio capture access which could enable eavesdropping.",
+    "recommendations": [
+      "Deny microphone access for non-audio apps.",
+      "Use privacy indicators; uninstall suspicious apps.",
+      "Prefer local processing and audited apps."
+    ],
+    "replacement_apps": [
+      "Easy Voice Recorder",
+      "Hi-Q Recorder",
+      "Voice Recorder",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.CAPTURE_SECURE_VIDEO_OUTPUT",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.CAPTURE_VIDEO_OUTPUT",
+    "risk_type": "Privacy / Activity Leakage Risk",
+    "severity": "high",
+    "description": "Access to internal state or logs that can leak sensitive info.",
+    "recommendations": [
+      "Avoid granting debug-style permissions on production devices.",
+      "Use secure logging and filter PII from logs.",
+      "Limit developer/debug permissions."
+    ],
+    "replacement_apps": [
+      "Developer Tools",
+      "System Tools",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.CHANGE_COMPONENT_ENABLED_STATE",
+    "risk_type": "Process & Component Control Risk",
+    "severity": "medium",
+    "description": "Permissions to manage or kill processes or toggle components.",
+    "recommendations": [
+      "Avoid task-killer apps; use system battery optimization.",
+      "Restrict component toggles to trusted management apps.",
+      "Monitor process restarts."
+    ],
+    "replacement_apps": [
+      "System Task Manager",
+      "Device Management Tools"
+    ]
+  },
+  {
+    "permission": "android.permission.CHANGE_CONFIGURATION",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.CHANGE_NETWORK_STATE",
+    "risk_type": "Network State Manipulation",
+    "severity": "medium",
+    "description": "Permissions to change network/Wi-Fi states.",
+    "recommendations": [
+      "Grant only to network management apps.",
+      "Monitor network toggles and unexpected connections.",
+      "Prefer explicit user action for network changes."
+    ],
+    "replacement_apps": [
+      "System Wi-Fi settings",
+      "WiFi Analyzer"
+    ]
+  },
+  {
+    "permission": "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+    "risk_type": "Network State Manipulation",
+    "severity": "medium",
+    "description": "Permissions to change network/Wi-Fi states.",
+    "recommendations": [
+      "Grant only to network management apps.",
+      "Monitor network toggles and unexpected connections.",
+      "Prefer explicit user action for network changes."
+    ],
+    "replacement_apps": [
+      "System Wi-Fi settings",
+      "WiFi Analyzer"
+    ]
+  },
+  {
+    "permission": "android.permission.CHANGE_WIFI_STATE",
+    "risk_type": "Network State Manipulation",
+    "severity": "medium",
+    "description": "Permissions to change network/Wi-Fi states.",
+    "recommendations": [
+      "Grant only to network management apps.",
+      "Monitor network toggles and unexpected connections.",
+      "Prefer explicit user action for network changes."
+    ],
+    "replacement_apps": [
+      "System Wi-Fi settings",
+      "WiFi Analyzer"
+    ]
+  },
+  {
+    "permission": "android.permission.CLEAR_APP_CACHE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.CONTROL_LOCATION_UPDATES",
+    "risk_type": "Location Tracking Over-Privilege",
+    "severity": "high",
+    "description": "Access to device location; unnecessary access can enable tracking.",
+    "recommendations": [
+      "Deny or limit precise location.",
+      "Use approximate location if available.",
+      "Check background location use and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "OsmAnd",
+      "HERE WeGo",
+      "Magic Earth",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.DELETE_CACHE_FILES",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.DELETE_PACKAGES",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.DIAGNOSTIC",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.DISABLE_KEYGUARD",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.DUMP",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.EXPAND_STATUS_BAR",
+    "risk_type": "Overlay & Phishing Risk",
+    "severity": "high",
+    "description": "Overlay capability used for UI overlays and potential phishing attacks.",
+    "recommendations": [
+      "Disable overlays for untrusted apps.",
+      "Grant draw-over-other-apps only to well-known apps.",
+      "Watch for phishing overlays and uninstall offenders."
+    ],
+    "replacement_apps": [
+      "System notifications",
+      "Facebook Messenger (chat heads)",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.FACTORY_TEST",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.GET_ACCOUNTS",
+    "risk_type": "Personal Data Collection Risk",
+    "severity": "high",
+    "description": "Access to personal data (contacts/accounts) which may be exfiltrated.",
+    "recommendations": [
+      "Avoid uploading contact lists; use invite links.",
+      "Deny access unless required.",
+      "Check app privacy policy for data handling."
+    ],
+    "replacement_apps": [
+      "Signal",
+      "Telegram",
+      "Simple Contacts",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.GET_ACCOUNTS_PRIVILEGED",
+    "risk_type": "Personal Data Collection Risk",
+    "severity": "high",
+    "description": "Access to personal data (contacts/accounts) which may be exfiltrated.",
+    "recommendations": [
+      "Avoid uploading contact lists; use invite links.",
+      "Deny access unless required.",
+      "Check app privacy policy for data handling."
+    ],
+    "replacement_apps": [
+      "Signal",
+      "Telegram",
+      "Simple Contacts",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.GET_PACKAGE_SIZE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.GET_TASKS",
+    "risk_type": "Privacy / Activity Leakage Risk",
+    "severity": "high",
+    "description": "Access to internal state or logs that can leak sensitive info.",
+    "recommendations": [
+      "Avoid granting debug-style permissions on production devices.",
+      "Use secure logging and filter PII from logs.",
+      "Limit developer/debug permissions."
+    ],
+    "replacement_apps": [
+      "Developer Tools",
+      "System Tools",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.GLOBAL_SEARCH",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.INSTALL_LOCATION_PROVIDER",
+    "risk_type": "Location Tracking Over-Privilege",
+    "severity": "high",
+    "description": "Access to device location; unnecessary access can enable tracking.",
+    "recommendations": [
+      "Deny or limit precise location.",
+      "Use approximate location if available.",
+      "Check background location use and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "OsmAnd",
+      "HERE WeGo",
+      "Magic Earth",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.INSTALL_PACKAGES",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "com.android.launcher.permission.INSTALL_SHORTCUT",
+    "risk_type": "Package/Shortcut Notification Risk",
+    "severity": "low",
+    "description": "Permissions related to package lifecycle or launcher shortcuts.",
+    "recommendations": [
+      "Use system launcher and avoid apps that spam shortcuts.",
+      "Revoke shortcut permissions for untrusted apps.",
+      "Manage shortcuts via launcher settings."
+    ],
+    "replacement_apps": [
+      "System Launcher",
+      "Nova Launcher"
+    ]
+  },
+  {
+    "permission": "android.permission.INTERNET",
+    "risk_type": "Network Communication Risk",
+    "severity": "medium",
+    "description": "Internet/network access; can be used for telemetry or data exfiltration.",
+    "recommendations": [
+      "Use firewall/monitoring to watch outbound connections.",
+      "Limit internet access for apps that can work offline.",
+      "Review privacy policy and telemetry practices."
+    ],
+    "replacement_apps": [
+      "Firefox",
+      "Brave",
+      "DuckDuckGo Browser"
+    ]
+  },
+  {
+    "permission": "android.permission.KILL_BACKGROUND_PROCESSES",
+    "risk_type": "Process & Component Control Risk",
+    "severity": "medium",
+    "description": "Permissions to manage or kill processes or toggle components.",
+    "recommendations": [
+      "Avoid task-killer apps; use system battery optimization.",
+      "Restrict component toggles to trusted management apps.",
+      "Monitor process restarts."
+    ],
+    "replacement_apps": [
+      "System Task Manager",
+      "Device Management Tools"
+    ]
+  },
+  {
+    "permission": "android.permission.LOCATION_HARDWARE",
+    "risk_type": "Location Tracking Over-Privilege",
+    "severity": "high",
+    "description": "Access to device location; unnecessary access can enable tracking.",
+    "recommendations": [
+      "Deny or limit precise location.",
+      "Use approximate location if available.",
+      "Check background location use and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "OsmAnd",
+      "HERE WeGo",
+      "Magic Earth",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.MANAGE_DOCUMENTS",
+    "risk_type": "File System Risk",
+    "severity": "high",
+    "description": "Access to shared storage or documents which can expose personal files.",
+    "recommendations": [
+      "Use scoped storage and SAF for file access.",
+      "Grant file access only to trusted file managers.",
+      "Audit created files and transfers."
+    ],
+    "replacement_apps": [
+      "Files by Google",
+      "Amaze File Manager",
+      "Solid Explorer",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.MASTER_CLEAR",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.MEDIA_CONTENT_CONTROL",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.MODIFY_AUDIO_SETTINGS",
+    "risk_type": "Audio Surveillance Risk",
+    "severity": "high",
+    "description": "Microphone or audio capture access which could enable eavesdropping.",
+    "recommendations": [
+      "Deny microphone access for non-audio apps.",
+      "Use privacy indicators; uninstall suspicious apps.",
+      "Prefer local processing and audited apps."
+    ],
+    "replacement_apps": [
+      "Easy Voice Recorder",
+      "Hi-Q Recorder",
+      "Voice Recorder",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.MODIFY_PHONE_STATE",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.MOUNT_FORMAT_FILESYSTEMS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.MOUNT_UNMOUNT_FILESYSTEMS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.NFC",
+    "risk_type": "NFC Interaction Risk",
+    "severity": "medium",
+    "description": "NFC operations which may interact with payment or tag data.",
+    "recommendations": [
+      "Use vendor wallet apps for payments.",
+      "Disable NFC when not needed.",
+      "Grant only to trusted NFC apps."
+    ],
+    "replacement_apps": [
+      "Google Pay",
+      "Samsung Wallet",
+      "NFC Tools"
+    ]
+  },
+  {
+    "permission": "android.permission.PACKAGE_USAGE_STATS",
+    "risk_type": "Usage Analytics & Fingerprinting",
+    "severity": "high",
+    "description": "Access to usage stats which can be used for profiling.",
+    "recommendations": [
+      "Grant only to trusted parental or monitoring apps.",
+      "Avoid general apps requesting usage stats.",
+      "Review and revoke usage access if abused."
+    ],
+    "replacement_apps": [
+      "Digital Wellbeing",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.PERSISTENT_ACTIVITY",
+    "risk_type": "Power & Persistence Risk",
+    "severity": "medium",
+    "description": "Permissions that enable persistent background execution and battery drain.",
+    "recommendations": [
+      "Prefer scheduled jobs to long-running background tasks.",
+      "Revoke ignore-battery settings for nonessential apps.",
+      "Monitor battery drain."
+    ],
+    "replacement_apps": [
+      "System Battery Settings",
+      "Greenify"
+    ]
+  },
+  {
+    "permission": "android.permission.PROCESS_OUTGOING_CALLS",
+    "risk_type": "Call/Telephony Risk",
+    "severity": "high",
+    "description": "Telephony-related access that can expose or manipulate call behavior.",
+    "recommendations": [
+      "Use system dialer for call functions.",
+      "Deny privileged call permissions for unknown apps.",
+      "Monitor and audit outgoing calls."
+    ],
+    "replacement_apps": [
+      "Google Phone",
+      "Signal",
+      "Truecaller",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_CALENDAR",
+    "risk_type": "Calendar Data Risk",
+    "severity": "medium",
+    "description": "Access to calendar events which may reveal schedules and appointments.",
+    "recommendations": [
+      "Grant calendar only to scheduling apps.",
+      "Review created events and revoke if spammy.",
+      "Use user-confirmed calendar additions."
+    ],
+    "replacement_apps": [
+      "Google Calendar",
+      "aCalendar",
+      "Simple Calendar"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_CALL_LOG",
+    "risk_type": "Call/Telephony Risk",
+    "severity": "high",
+    "description": "Telephony-related access that can expose or manipulate call behavior.",
+    "recommendations": [
+      "Use system dialer for call functions.",
+      "Deny privileged call permissions for unknown apps.",
+      "Monitor and audit outgoing calls."
+    ],
+    "replacement_apps": [
+      "Google Phone",
+      "Signal",
+      "Truecaller",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_CONTACTS",
+    "risk_type": "Personal Data Collection Risk",
+    "severity": "high",
+    "description": "Access to personal data (contacts/accounts) which may be exfiltrated.",
+    "recommendations": [
+      "Avoid uploading contact lists; use invite links.",
+      "Deny access unless required.",
+      "Check app privacy policy for data handling."
+    ],
+    "replacement_apps": [
+      "Signal",
+      "Telegram",
+      "Simple Contacts",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_EXTERNAL_STORAGE",
+    "risk_type": "File System Risk",
+    "severity": "high",
+    "description": "Access to shared storage or documents which can expose personal files.",
+    "recommendations": [
+      "Use scoped storage and SAF for file access.",
+      "Grant file access only to trusted file managers.",
+      "Audit created files and transfers."
+    ],
+    "replacement_apps": [
+      "Files by Google",
+      "Amaze File Manager",
+      "Solid Explorer",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_FRAME_BUFFER",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_INPUT_STATE",
+    "risk_type": "Privacy / Activity Leakage Risk",
+    "severity": "high",
+    "description": "Access to internal state or logs that can leak sensitive info.",
+    "recommendations": [
+      "Avoid granting debug-style permissions on production devices.",
+      "Use secure logging and filter PII from logs.",
+      "Limit developer/debug permissions."
+    ],
+    "replacement_apps": [
+      "Developer Tools",
+      "System Tools",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_LOGS",
+    "risk_type": "Privacy / Activity Leakage Risk",
+    "severity": "high",
+    "description": "Access to internal state or logs that can leak sensitive info.",
+    "recommendations": [
+      "Avoid granting debug-style permissions on production devices.",
+      "Use secure logging and filter PII from logs.",
+      "Limit developer/debug permissions."
+    ],
+    "replacement_apps": [
+      "Developer Tools",
+      "System Tools",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_PHONE_STATE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_SMS",
+    "risk_type": "SMS/Message Risk",
+    "severity": "high",
+    "description": "Access to SMS/MMS which may allow interception or sending of messages.",
+    "recommendations": [
+      "Restrict SMS permissions to default messaging apps.",
+      "Use SMS Retriever APIs for OTPs instead of reading SMS.",
+      "Monitor outgoing SMS and billing."
+    ],
+    "replacement_apps": [
+      "Messages by Google",
+      "Signal",
+      "QKSMS",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_SYNC_SETTINGS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.READ_SYNC_STATS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "com.android.voicemail.permission.READ_VOICEMAIL",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.REBOOT",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.RECEIVE_BOOT_COMPLETED",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.RECEIVE_MMS",
+    "risk_type": "SMS/Message Risk",
+    "severity": "high",
+    "description": "Access to SMS/MMS which may allow interception or sending of messages.",
+    "recommendations": [
+      "Restrict SMS permissions to default messaging apps.",
+      "Use SMS Retriever APIs for OTPs instead of reading SMS.",
+      "Monitor outgoing SMS and billing."
+    ],
+    "replacement_apps": [
+      "Messages by Google",
+      "Signal",
+      "QKSMS",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.RECEIVE_SMS",
+    "risk_type": "SMS/Message Risk",
+    "severity": "high",
+    "description": "Access to SMS/MMS which may allow interception or sending of messages.",
+    "recommendations": [
+      "Restrict SMS permissions to default messaging apps.",
+      "Use SMS Retriever APIs for OTPs instead of reading SMS.",
+      "Monitor outgoing SMS and billing."
+    ],
+    "replacement_apps": [
+      "Messages by Google",
+      "Signal",
+      "QKSMS",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.RECEIVE_WAP_PUSH",
+    "risk_type": "SMS/Message Risk",
+    "severity": "high",
+    "description": "Access to SMS/MMS which may allow interception or sending of messages.",
+    "recommendations": [
+      "Restrict SMS permissions to default messaging apps.",
+      "Use SMS Retriever APIs for OTPs instead of reading SMS.",
+      "Monitor outgoing SMS and billing."
+    ],
+    "replacement_apps": [
+      "Messages by Google",
+      "Signal",
+      "QKSMS",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.RECORD_AUDIO",
+    "risk_type": "Audio Surveillance Risk",
+    "severity": "high",
+    "description": "Microphone or audio capture access which could enable eavesdropping.",
+    "recommendations": [
+      "Deny microphone access for non-audio apps.",
+      "Use privacy indicators; uninstall suspicious apps.",
+      "Prefer local processing and audited apps."
+    ],
+    "replacement_apps": [
+      "Easy Voice Recorder",
+      "Hi-Q Recorder",
+      "Voice Recorder",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.REORDER_TASKS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+    "risk_type": "Power & Persistence Risk",
+    "severity": "medium",
+    "description": "Permissions that enable persistent background execution and battery drain.",
+    "recommendations": [
+      "Prefer scheduled jobs to long-running background tasks.",
+      "Revoke ignore-battery settings for nonessential apps.",
+      "Monitor battery drain."
+    ],
+    "replacement_apps": [
+      "System Battery Settings",
+      "Greenify"
+    ]
+  },
+  {
+    "permission": "android.permission.REQUEST_INSTALL_PACKAGES",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.RESTART_PACKAGES",
+    "risk_type": "Process & Component Control Risk",
+    "severity": "medium",
+    "description": "Permissions to manage or kill processes or toggle components.",
+    "recommendations": [
+      "Avoid task-killer apps; use system battery optimization.",
+      "Restrict component toggles to trusted management apps.",
+      "Monitor process restarts."
+    ],
+    "replacement_apps": [
+      "System Task Manager",
+      "Device Management Tools"
+    ]
+  },
+  {
+    "permission": "android.permission.SEND_RESPOND_VIA_MESSAGE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SEND_SMS",
+    "risk_type": "SMS/Message Risk",
+    "severity": "high",
+    "description": "Access to SMS/MMS which may allow interception or sending of messages.",
+    "recommendations": [
+      "Restrict SMS permissions to default messaging apps.",
+      "Use SMS Retriever APIs for OTPs instead of reading SMS.",
+      "Monitor outgoing SMS and billing."
+    ],
+    "replacement_apps": [
+      "Messages by Google",
+      "Signal",
+      "QKSMS",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "com.android.alarm.permission.SET_ALARM",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SET_ALWAYS_FINISH",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SET_ANIMATION_SCALE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SET_DEBUG_APP",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SET_PREFERRED_APPLICATIONS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SET_PROCESS_LIMIT",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SET_TIME",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SET_TIME_ZONE",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SET_WALLPAPER",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SET_WALLPAPER_HINTS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SIGNAL_PERSISTENT_PROCESSES",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.STATUS_BAR",
+    "risk_type": "Overlay & Phishing Risk",
+    "severity": "high",
+    "description": "Overlay capability used for UI overlays and potential phishing attacks.",
+    "recommendations": [
+      "Disable overlays for untrusted apps.",
+      "Grant draw-over-other-apps only to well-known apps.",
+      "Watch for phishing overlays and uninstall offenders."
+    ],
+    "replacement_apps": [
+      "System notifications",
+      "Facebook Messenger (chat heads)",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.SYSTEM_ALERT_WINDOW",
+    "risk_type": "Overlay & Phishing Risk",
+    "severity": "high",
+    "description": "Overlay capability used for UI overlays and potential phishing attacks.",
+    "recommendations": [
+      "Disable overlays for untrusted apps.",
+      "Grant draw-over-other-apps only to well-known apps.",
+      "Watch for phishing overlays and uninstall offenders."
+    ],
+    "replacement_apps": [
+      "System notifications",
+      "Facebook Messenger (chat heads)",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.TRANSMIT_IR",
+    "risk_type": "Infrared Transmission Risk",
+    "severity": "low",
+    "description": "Control of IR transmitter for remote control features.",
+    "recommendations": [
+      "Grant to remote control apps only.",
+      "Monitor what devices are controlled by IR apps.",
+      "Use vendor remote apps when available."
+    ],
+    "replacement_apps": [
+      "Peel Remote",
+      "ZaZa Remote"
+    ]
+  },
+  {
+    "permission": "com.android.launcher.permission.UNINSTALL_SHORTCUT",
+    "risk_type": "Package/Shortcut Notification Risk",
+    "severity": "low",
+    "description": "Permissions related to package lifecycle or launcher shortcuts.",
+    "recommendations": [
+      "Use system launcher and avoid apps that spam shortcuts.",
+      "Revoke shortcut permissions for untrusted apps.",
+      "Manage shortcuts via launcher settings."
+    ],
+    "replacement_apps": [
+      "System Launcher",
+      "Nova Launcher"
+    ]
+  },
+  {
+    "permission": "android.permission.UPDATE_DEVICE_STATS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.USE_FINGERPRINT",
+    "risk_type": "Biometric Authentication Risk",
+    "severity": "high",
+    "description": "Use of biometric hardware for authentication.",
+    "recommendations": [
+      "Use platform biometric prompts and avoid custom biometric handling.",
+      "Allow only reputable apps to use biometrics.",
+      "Prefer two-factor authentication where possible."
+    ],
+    "replacement_apps": [
+      "Platform biometric prompt",
+      "Google Pay",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.USE_SIP",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.VIBRATE",
+    "risk_type": "Notification Behavior Risk",
+    "severity": "low",
+    "description": "Control over vibration/alerts for notifications.",
+    "recommendations": [
+      "Control vibration via notification channels.",
+      "Revoke vibation access for apps that misuse it.",
+      "Use system notification management."
+    ],
+    "replacement_apps": [
+      "System notifications"
+    ]
+  },
+  {
+    "permission": "android.permission.WAKE_LOCK",
+    "risk_type": "Power & Persistence Risk",
+    "severity": "medium",
+    "description": "Permissions that enable persistent background execution and battery drain.",
+    "recommendations": [
+      "Prefer scheduled jobs to long-running background tasks.",
+      "Revoke ignore-battery settings for nonessential apps.",
+      "Monitor battery drain."
+    ],
+    "replacement_apps": [
+      "System Battery Settings",
+      "Greenify"
+    ]
+  },
+  {
+    "permission": "android.permission.WRITE_APN_SETTINGS",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.WRITE_CALENDAR",
+    "risk_type": "Calendar Data Risk",
+    "severity": "medium",
+    "description": "Access to calendar events which may reveal schedules and appointments.",
+    "recommendations": [
+      "Grant calendar only to scheduling apps.",
+      "Review created events and revoke if spammy.",
+      "Use user-confirmed calendar additions."
+    ],
+    "replacement_apps": [
+      "Google Calendar",
+      "aCalendar",
+      "Simple Calendar"
+    ]
+  },
+  {
+    "permission": "android.permission.WRITE_CALL_LOG",
+    "risk_type": "Call/Telephony Risk",
+    "severity": "high",
+    "description": "Telephony-related access that can expose or manipulate call behavior.",
+    "recommendations": [
+      "Use system dialer for call functions.",
+      "Deny privileged call permissions for unknown apps.",
+      "Monitor and audit outgoing calls."
+    ],
+    "replacement_apps": [
+      "Google Phone",
+      "Signal",
+      "Truecaller",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.WRITE_CONTACTS",
+    "risk_type": "Personal Data Collection Risk",
+    "severity": "high",
+    "description": "Access to personal data (contacts/accounts) which may be exfiltrated.",
+    "recommendations": [
+      "Avoid uploading contact lists; use invite links.",
+      "Deny access unless required.",
+      "Check app privacy policy for data handling."
+    ],
+    "replacement_apps": [
+      "Signal",
+      "Telegram",
+      "Simple Contacts",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.WRITE_EXTERNAL_STORAGE",
+    "risk_type": "File System Risk",
+    "severity": "high",
+    "description": "Access to shared storage or documents which can expose personal files.",
+    "recommendations": [
+      "Use scoped storage and SAF for file access.",
+      "Grant file access only to trusted file managers.",
+      "Audit created files and transfers."
+    ],
+    "replacement_apps": [
+      "Files by Google",
+      "Amaze File Manager",
+      "Solid Explorer",
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.WRITE_GSERVICES",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.WRITE_SECURE_SETTINGS",
+    "risk_type": "System/Privileged Permission Risk",
+    "severity": "critical",
+    "description": "Highly privileged system-level operations; risky for third-party apps.",
+    "recommendations": [
+      "Never grant to third-party apps.",
+      "Restrict to vendor/system-signed apps.",
+      "Use MDM or vendor tools for privileged operations."
+    ],
+    "replacement_apps": [
+      "System Settings",
+      "Vendor Management App"
+    ]
+  },
+  {
+    "permission": "android.permission.WRITE_SETTINGS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "android.permission.WRITE_SYNC_SETTINGS",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  },
+  {
+    "permission": "com.android.voicemail.permission.WRITE_VOICEMAIL",
+    "risk_type": "General Permission Risk",
+    "severity": "medium",
+    "description": "Sensitive permission that may impact privacy or device behavior.",
+    "recommendations": [
+      "Review permission usage and revoke if unnecessary."
+    ],
+    "replacement_apps": [
+      "System Settings"
+    ]
+  }
+]

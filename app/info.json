@@ -1,0 +1,2058 @@
+[
+    {
+        "permission": "android.permission.ACCESS_CHECKIN_PROPERTIES",
+        "risk_type": "System Configuration Risk",
+        "severity": "high",
+        "description": "Allows access to device checkin properties used by system services. This is typically system-level and not needed by regular apps; misuse can expose system metadata or allow fingerprinting.",
+        "recommendations": [
+            "Do not grant to third-party apps — keep this limited to system apps.",
+            "Uninstall or avoid apps requesting system-only permissions.",
+            "If a trusted app claims it needs this, verify vendor documentation and code."
+        ],
+        "safe_alternatives": [
+            "Use stock/system services",
+            "Vendor-provided management apps"
+        ]
+    },
+    {
+        "permission": "android.permission.ACCESS_COARSE_LOCATION",
+        "risk_type": "Location Tracking Over-Privilege",
+        "severity": "medium",
+        "description": "Grants access to approximate (network-based) device location. If declared but unused, it indicates unnecessary location access and potential privacy risk.",
+        "recommendations": [
+            "Deny or revoke permission if the app doesn't need location features.",
+            "Prefer apps that request only when in use or use coarse location sparingly.",
+            "Use system privacy controls to limit background access to location."
+        ],
+        "safe_alternatives": [
+            "Offline navigation apps",
+            "FOSS location-aware apps (when needed)"
+        ]
+    },
+    {
+        "permission": "android.permission.ACCESS_FINE_LOCATION",
+        "risk_type": "Location Tracking Over-Privilege",
+        "severity": "high",
+        "description": "Allows access to precise GPS-based location. Unneeded declarations can allow precise tracking of the user’s movements.",
+        "recommendations": [
+            "Block or deny precise location for apps that don't require it.",
+            "Use the 'approximate location' option when available.",
+            "Monitor apps that access location in the background."
+        ],
+        "safe_alternatives": [
+            "Maps with explicit permission controls",
+            "Privacy-first navigation apps"
+        ]
+    },
+    {
+        "permission": "android.permission.ACCESS_LOCATION_EXTRA_COMMANDS",
+        "risk_type": "Location Service Manipulation Risk",
+        "severity": "high",
+        "description": "Allows use of extra location provider commands. This is typically for system/location provider components and can be abused to manipulate location providers.",
+        "recommendations": [
+            "Avoid granting to third-party apps; restrict to system components.",
+            "If required by an app, verify its vendor and source code.",
+            "Use device management policies to control such permissions."
+        ],
+        "safe_alternatives": [
+            "System location services"
+        ]
+    },
+    {
+        "permission": "android.permission.ACCESS_NETWORK_STATE",
+        "risk_type": "Network Awareness Risk",
+        "severity": "low",
+        "description": "Allows apps to check network connectivity and type. Often benign but can reveal when the device is online/offline and be used for fingerprinting.",
+        "recommendations": [
+            "Allow only for apps that need network-awareness (e.g., sync apps).",
+            "Monitor network usage and restrict background data when necessary.",
+            "Combine with firewall tools if unwanted traffic observed."
+        ],
+        "safe_alternatives": [
+            "Use offline-first apps",
+            "Limit background network access"
+        ]
+    },
+    {
+        "permission": "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "risk_type": "Notification Control Risk",
+        "severity": "medium",
+        "description": "Allows modification of Do Not Disturb and notification policy. Untrusted apps can silence or alter notifications, hiding important alerts.",
+        "recommendations": [
+            "Grant only to apps you trust (e.g., productivity apps you control).",
+            "Review which apps have Do Not Disturb access in system settings.",
+            "Revoke access for apps that misuse or unexpectedly change notifications."
+        ],
+        "safe_alternatives": [
+            "Use built-in system settings",
+            "Trusted automation tools"
+        ]
+    },
+    {
+        "permission": "android.permission.ACCESS_WIFI_STATE",
+        "risk_type": "Network Information Leak",
+        "severity": "low",
+        "description": "Allows apps to access information about Wi-Fi networks (SSID, state). If unused, it may be unnecessary telemetry or fingerprinting vector.",
+        "recommendations": [
+            "Grant only when app needs network configuration info.",
+            "Monitor apps for suspicious Wi-Fi scanning or data exfiltration.",
+            "Use privacy features to obfuscate SSID when possible."
+        ],
+        "safe_alternatives": [
+            "System Wi-Fi manager",
+            "Trusted network utilities"
+        ]
+    },
+    {
+        "permission": "android.permission.ACCOUNT_MANAGER",
+        "risk_type": "Account Enumeration & Manipulation Risk",
+        "severity": "high",
+        "description": "Gives broad access to account management APIs (deprecated for third-party use). Misuse can expose account lists or enable unauthorized account operations.",
+        "recommendations": [
+            "Avoid third-party use; prefer OAuth-based integrations.",
+            "Use platform account APIs only when absolutely necessary and from trusted vendors.",
+            "Limit granting this permission and monitor account-related actions."
+        ],
+        "safe_alternatives": [
+            "OAuth flows",
+            "AccountKit or provider-specific SDKs"
+        ]
+    },
+    {
+        "permission": "com.android.voicemail.permission.ADD_VOICEMAIL",
+        "risk_type": "Voicemail Manipulation Risk",
+        "severity": "high",
+        "description": "Allows adding voicemail messages. Misuse can interfere with voicemail delivery and privacy.",
+        "recommendations": [
+            "Grant only to telephony or voicemail provider apps from trusted sources.",
+            "Do not install apps requesting this permission without vendor verification.",
+            "Use official carrier apps for voicemail management."
+        ],
+        "safe_alternatives": [
+            "Carrier voicemail app",
+            "System dialer/voicemail"
+        ]
+    },
+    {
+        "permission": "android.permission.BATTERY_STATS",
+        "risk_type": "Battery Telemetry Risk",
+        "severity": "medium",
+        "description": "Allows reading battery statistics and usage. Can reveal app usage patterns or be used for fingerprinting if abused.",
+        "recommendations": [
+            "Grant only to trusted system or diagnostic apps.",
+            "Monitor telemetry uploads from apps requesting battery stats.",
+            "Use built-in battery usage screens for diagnostics."
+        ],
+        "safe_alternatives": [
+            "System battery settings",
+            "Official diagnostic tools"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+        "risk_type": "Highly Privileged Accessibility Risk",
+        "severity": "high",
+        "description": "Allows an app to be bound as an accessibility service. Such services can read screen contents and perform actions — powerful and sensitive.",
+        "recommendations": [
+            "Only enable accessibility services from apps you fully trust.",
+            "Audit service behavior and disable it if suspicious activity occurs.",
+            "Prefer apps that request scoped accessibility features only when required."
+        ],
+        "safe_alternatives": [
+            "Official accessibility tools",
+            "OS-level accessibility features"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_APPWIDGET",
+        "risk_type": "Widget Binding Risk",
+        "severity": "low",
+        "description": "Allows app to bind app widgets. Generally benign when used by widget-providing apps but unnecessary for non-widget apps.",
+        "recommendations": [
+            "Grant only to apps that provide home-screen widgets.",
+            "Avoid apps that request binding without providing a widget UI.",
+            "Check widget functionality and revoke if unused."
+        ],
+        "safe_alternatives": [
+            "System widgets",
+            "Trusted widget apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_CARRIER_MESSAGING_SERVICE",
+        "risk_type": "Carrier Messaging Privilege Risk",
+        "severity": "high",
+        "description": "Allows binding as a carrier messaging service; intended for carrier apps. Misuse can intercept or manipulate carrier messages.",
+        "recommendations": [
+            "Restrict to carrier-signed or vendor-supplied apps.",
+            "Do not grant to generic third-party apps.",
+            "Verify app signing and source if this permission appears."
+        ],
+        "safe_alternatives": [
+            "Carrier-provided apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_CARRIER_SERVICES",
+        "risk_type": "Carrier Service Privilege Risk",
+        "severity": "high",
+        "description": "Grants privileged access for carrier-specific services; intended only for carrier apps. Can affect network/telephony behavior.",
+        "recommendations": [
+            "Only allow on vendor/carrier-signed apps.",
+            "Remove apps requesting this permission if not from your carrier.",
+            "Use official carrier apps for sensitive telephony services."
+        ],
+        "safe_alternatives": [
+            "Carrier apps",
+            "Vendor system apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_CHOOSER_TARGET_SERVICE",
+        "risk_type": "Chooser Target Manipulation",
+        "severity": "medium",
+        "description": "Allows apps to provide custom targets in the system chooser UI. Could be used to spoof or push unwanted options.",
+        "recommendations": [
+            "Grant only to apps that extend the system chooser legitimately.",
+            "Review chooser targets provided by new apps.",
+            "Uninstall apps that insert unexpected choices into share dialogs."
+        ],
+        "safe_alternatives": [
+            "System chooser",
+            "Trusted apps that integrate with sharing"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_CONDITION_PROVIDER_SERVICE",
+        "risk_type": "Condition Provider Spoofing Risk",
+        "severity": "medium",
+        "description": "Allows apps to provide conditions to the system for Do Not Disturb and other rule-based behaviors. Misuse can alter system behavior.",
+        "recommendations": [
+            "Use only trustworthy automation or rule apps.",
+            "Audit behavior and rule triggers if suspicious.",
+            "Revoke access for apps that change system rules unexpectedly."
+        ],
+        "safe_alternatives": [
+            "System automation tools",
+            "Trusted rule managers"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_DEVICE_ADMIN",
+        "risk_type": "Device Administration Risk",
+        "severity": "high",
+        "description": "Allows an app to become a device administrator. Device admin apps have powerful controls (wipe, lock, password policies) and can be abused.",
+        "recommendations": [
+            "Only activate device admin for enterprise/trusted device management apps.",
+            "Review and remove device admin privileges for unused apps.",
+            "Use MDM solutions from reputable providers instead of unverified apps."
+        ],
+        "safe_alternatives": [
+            "Mobile Device Management (MDM) suites",
+            "Built-in device management"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_DREAM_SERVICE",
+        "risk_type": "Daydream / Screen Saver Binding Risk",
+        "severity": "low",
+        "description": "Allows apps to implement a screensaver/daydream service. Typically harmless for apps that provide such functionality; suspicious if unrelated apps request it.",
+        "recommendations": [
+            "Grant only to apps that provide screensaver functionality.",
+            "Uninstall apps that request this permission without a clear reason.",
+            "Use system screensaver settings for trusted options."
+        ],
+        "safe_alternatives": [
+            "System screensaver",
+            "Trusted customization apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_INCALL_SERVICE",
+        "risk_type": "In-call Service Control Risk",
+        "severity": "high",
+        "description": "Allows app to control call UI and behavior; intended for dialer or telephony apps. Misuse can intercept or manipulate calls.",
+        "recommendations": [
+            "Only use official dialer or telephony apps for this permission.",
+            "Do not install random apps requesting in-call binding.",
+            "Verify app signing and publisher before granting."
+        ],
+        "safe_alternatives": [
+            "System dialer",
+            "Official telephony apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_INPUT_METHOD",
+        "risk_type": "Keyboard/Input Hijacking Risk",
+        "severity": "high",
+        "description": "Allows an app to be used as an input method (keyboard). Malicious IMEs can capture keystrokes including passwords and OTPs.",
+        "recommendations": [
+            "Only enable keyboards from trusted developers.",
+            "Disable and remove any IME you do not trust.",
+            "Prefer well-known, open-source keyboards for privacy."
+        ],
+        "safe_alternatives": [
+            "Gboard",
+            "OpenBoard",
+            "AnySoftKeyboard"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_MIDI_DEVICE_SERVICE",
+        "risk_type": "MIDI Service Binding Risk",
+        "severity": "low",
+        "description": "Allows binding as a MIDI service for music devices. Typically safe if used by music apps; otherwise unnecessary.",
+        "recommendations": [
+            "Grant only to music or MIDI-related apps.",
+            "Avoid media apps requesting unrelated service bindings.",
+            "Uninstall apps with unexpected MIDI bindings."
+        ],
+        "safe_alternatives": [
+            "Trusted music/MIDI apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_NFC_SERVICE",
+        "risk_type": "NFC Service Privilege Risk",
+        "severity": "high",
+        "description": "Allows an app to handle NFC interactions at a privileged level. Misuse can intercept or manipulate NFC transactions.",
+        "recommendations": [
+            "Only allow vendor-approved or trusted NFC apps.",
+            "Do not grant to unrelated third-party apps.",
+            "Use official wallet or payment apps for NFC payments."
+        ],
+        "safe_alternatives": [
+            "Google Pay",
+            "Bank's official app",
+            "Vendor wallet apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+        "risk_type": "Notification eavesdropping Risk",
+        "severity": "high",
+        "description": "Allows an app to read and act on all notifications. If misused, it can leak sensitive messages and perform actions on behalf of the user.",
+        "recommendations": [
+            "Only enable for apps you trust (e.g., notification managers you control).",
+            "Audit what data is being accessed by the notification listener.",
+            "Disable listener services immediately if unexpected notifications are read or forwarded."
+        ],
+        "safe_alternatives": [
+            "System notification settings",
+            "Trusted notification management apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_PRINT_SERVICE",
+        "risk_type": "Print Service Manipulation Risk",
+        "severity": "low",
+        "description": "Allows binding as a print service. Typically used by printer vendor apps; unnecessary for general apps.",
+        "recommendations": [
+            "Grant only to printer vendor or print management apps.",
+            "Avoid installing apps that claim print services without need.",
+            "Use official print drivers and services provided by the printer vendor."
+        ],
+        "safe_alternatives": [
+            "Vendor print apps",
+            "Cloud print services (vendor-provided)"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_QUICK_SETTINGS_TILE",
+        "risk_type": "Quick Settings Tile Manipulation",
+        "severity": "low",
+        "description": "Allows an app to add quick settings tiles. Harmless for apps that provide useful tiles but suspicious if unrelated.",
+        "recommendations": [
+            "Allow only for apps providing genuine quick-actions.",
+            "Remove tiles added by unknown apps.",
+            "Limit apps that can create tiles through system settings."
+        ],
+        "safe_alternatives": [
+            "System tiles",
+            "Trusted utility apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_REMOTEVIEWS",
+        "risk_type": "Remote View Injection Risk",
+        "severity": "medium",
+        "description": "Allows RemoteViews to be bound across processes (used by widgets/notifications). Can be abused to display misleading UI or phishing content.",
+        "recommendations": [
+            "Grant only to apps providing widgets or complex notifications.",
+            "Review UI content from widgets before trusting interactions.",
+            "Remove widgets from untrusted apps."
+        ],
+        "safe_alternatives": [
+            "System widgets",
+            "Trusted notification providers"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_SCREENING_SERVICE",
+        "risk_type": "Call Screening Manipulation",
+        "severity": "high",
+        "description": "Allows an app to act as a call screening service, blocking or modifying incoming calls. Misuse can hide calls or intercept caller info.",
+        "recommendations": [
+            "Use only reputable call-blocking/screening apps.",
+            "Prefer carrier or system-provided call screening when available.",
+            "Revoke service if call behavior becomes suspicious."
+        ],
+        "safe_alternatives": [
+            "Carrier call filtering",
+            "Trusted call-screening apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_TELECOM_CONNECTION_SERVICE",
+        "risk_type": "Telecom Connection Control Risk",
+        "severity": "high",
+        "description": "Allows handling and controlling telecom connections (calls). Intended for telephony apps; dangerous if given to untrusted apps.",
+        "recommendations": [
+            "Only install apps from trusted telephony vendors for this permission.",
+            "Verify developer identity and app signing before enabling.",
+            "Use system dialer for sensitive call handling."
+        ],
+        "safe_alternatives": [
+            "Official dialers",
+            "Carrier apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_TEXT_SERVICE",
+        "risk_type": "Text Service Binding Risk",
+        "severity": "medium",
+        "description": "Allows apps to provide spell-checking or text services. Benign for productivity apps; suspicious for unrelated apps.",
+        "recommendations": [
+            "Grant only to apps providing text-related services (spellcheckers, IMEs).",
+            "Revoke if app behaves unexpectedly with typed text.",
+            "Prefer system or well-known text service providers."
+        ],
+        "safe_alternatives": [
+            "System spellchecker",
+            "Trusted text tools"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_TV_INPUT",
+        "risk_type": "TV Input Binding Risk",
+        "severity": "low",
+        "description": "Allows apps to act as TV input services for Android TV. Only relevant to TV devices and vendor apps.",
+        "recommendations": [
+            "Grant only on TV devices and to TV app vendors.",
+            "Avoid on phones or devices that don't use TV inputs.",
+            "Use vendor-provided TV input services."
+        ],
+        "safe_alternatives": [
+            "Vendor TV apps",
+            "Official TV input services"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_VOICE_INTERACTION",
+        "risk_type": "Voice Interaction Privilege Risk",
+        "severity": "high",
+        "description": "Allows apps to act as the voice interaction service (assistant). Voice interactions can expose audio content and intents.",
+        "recommendations": [
+            "Only enable voice interaction for known assistants or trusted apps.",
+            "Audit audio recording and transmission behavior.",
+            "Disable if the assistant acts unexpectedly or captures private audio."
+        ],
+        "safe_alternatives": [
+            "Google Assistant",
+            "Vendor voice assistants"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_VPN_SERVICE",
+        "risk_type": "Network Traffic Redirection Risk",
+        "severity": "high",
+        "description": "Allows an app to create a VPN connection and intercept all device network traffic. Can be used for legitimate VPNs or for data exfiltration.",
+        "recommendations": [
+            "Install only trusted VPN providers and review their privacy policies.",
+            "Avoid unknown apps requesting VPN service.",
+            "Monitor network traffic and revoke VPN permission if suspicious."
+        ],
+        "safe_alternatives": [
+            "Trusted VPN providers (ProtonVPN, Mullvad)",
+            "Enterprise VPN solutions"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_VR_LISTENER_SERVICE",
+        "risk_type": "VR Service Binding Risk",
+        "severity": "low",
+        "description": "Allows apps to listen for VR events and interact with VR frameworks. Usually relevant only for VR apps.",
+        "recommendations": [
+            "Grant only to VR-related or multimedia apps.",
+            "Avoid VR service permissions in unrelated applications.",
+            "Use official VR platform apps when possible."
+        ],
+        "safe_alternatives": [
+            "Official VR platform apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BIND_WALLPAPER",
+        "risk_type": "Wallpaper Binding Risk",
+        "severity": "low",
+        "description": "Allows apps to set or provide wallpapers. Often benign for wallpaper apps but unnecessary for most apps.",
+        "recommendations": [
+            "Grant only to apps that offer wallpaper functionality.",
+            "Remove wallpaper providers from unknown apps.",
+            "Use system wallpaper picker or trusted customization apps."
+        ],
+        "safe_alternatives": [
+            "System wallpaper picker",
+            "Trusted wallpaper apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BLUETOOTH",
+        "risk_type": "Bluetooth Communication Risk",
+        "severity": "medium",
+        "description": "Allows apps to use basic Bluetooth features. If unused, it may enable device discovery or pairing capabilities unnecessarily.",
+        "recommendations": [
+            "Allow Bluetooth only for apps that need it (audio, IoT).",
+            "Monitor paired devices and revoke access if unknown devices appear.",
+            "Disable Bluetooth when not in use."
+        ],
+        "safe_alternatives": [
+            "Trusted vendor Bluetooth apps",
+            "System Bluetooth settings"
+        ]
+    },
+    {
+        "permission": "android.permission.BLUETOOTH_ADMIN",
+        "risk_type": "Bluetooth Management Risk",
+        "severity": "medium",
+        "description": "Allows management of Bluetooth settings (pairing, discovery). Grants more control than basic Bluetooth and can be abused for device management.",
+        "recommendations": [
+            "Grant only to device manager or connectivity apps you trust.",
+            "Review paired devices and Bluetooth activity logs.",
+            "Keep Bluetooth off by default if not needed."
+        ],
+        "safe_alternatives": [
+            "System Bluetooth manager",
+            "Vendor connectivity apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BLUETOOTH_PRIVILEGED",
+        "risk_type": "Privileged Bluetooth Control",
+        "severity": "high",
+        "description": "Privileged control over Bluetooth (pairing without user consent). Intended for system apps; dangerous if given to third-party apps.",
+        "recommendations": [
+            "Do not grant to non-system apps; uninstall apps requesting this unless vendor-signed.",
+            "Restrict to system or OEM apps only.",
+            "Audit Bluetooth pairings and remove suspicious devices."
+        ],
+        "safe_alternatives": [
+            "System/OEM Bluetooth services"
+        ]
+    },
+    {
+        "permission": "android.permission.BODY_SENSORS",
+        "risk_type": "Health & Motion Data Risk",
+        "severity": "high",
+        "description": "Allows access to body sensor data (heart rate, step count). Sensitive health data should not be exposed to apps that don't need it.",
+        "recommendations": [
+            "Grant only to fitness or health apps you trust.",
+            "Review how sensor data is uploaded or stored by the app.",
+            "Prefer apps that process data locally and respect privacy."
+        ],
+        "safe_alternatives": [
+            "Official fitness apps",
+            "Vendor health apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BROADCAST_PACKAGE_REMOVED",
+        "risk_type": "Package Uninstall Notification Risk",
+        "severity": "medium",
+        "description": "Allows an app to receive broadcasts when packages are removed. Can be used to track app installation/uninstallation behavior.",
+        "recommendations": [
+            "Grant only when monitoring app lifecycle is needed.",
+            "Avoid apps that collect installation/uninstallation telemetry unnecessarily.",
+            "Use system-level management tools for package monitoring."
+        ],
+        "safe_alternatives": [
+            "System package manager",
+            "MDM tools"
+        ]
+    },
+    {
+        "permission": "android.permission.BROADCAST_SMS",
+        "risk_type": "SMS Broadcast Eavesdropping",
+        "severity": "high",
+        "description": "Allows receiving SMS broadcasts. Can be abused to intercept SMS messages (including OTPs) if misused.",
+        "recommendations": [
+            "Do not grant to apps that don't require SMS features.",
+            "Use the system SMS app or well-known messaging apps for SMS handling.",
+            "Monitor for unexpected SMS reads and revoke permission if suspicious."
+        ],
+        "safe_alternatives": [
+            "Official SMS apps",
+            "Trusted messaging apps"
+        ]
+    },
+    {
+        "permission": "android.permission.BROADCAST_STICKY",
+        "risk_type": "Persistent Broadcast Risk",
+        "severity": "low",
+        "description": "Allows sending or receiving sticky broadcasts (deprecated). Generally unnecessary and can be misused for persistent signals.",
+        "recommendations": [
+            "Avoid apps using deprecated sticky broadcasts.",
+            "Favor modern IPC mechanisms and system services.",
+            "Remove apps that rely on deprecated, insecure APIs."
+        ],
+        "safe_alternatives": [
+            "JobScheduler, WorkManager, modern IPC"
+        ]
+    },
+    {
+        "permission": "android.permission.BROADCAST_WAP_PUSH",
+        "risk_type": "WAP Push Broadcast Risk",
+        "severity": "high",
+        "description": "Allows receiving WAP push messages (used historically for MMS/push). Can be misused to receive hidden pushes or spam.",
+        "recommendations": [
+            "Limit to trusted messaging or carrier apps.",
+            "Disable or remove apps that receive WAP push without justification.",
+            "Use official carrier or messaging apps for MMS/WAP features."
+        ],
+        "safe_alternatives": [
+            "Carrier messaging apps",
+            "Official MMS handlers"
+        ]
+    },
+    {
+        "permission": "android.permission.CALL_PHONE",
+        "risk_type": "Direct Call Initiation Risk",
+        "severity": "high",
+        "description": "Allows an app to initiate phone calls without user intervention. If unnecessary, it can be used for premium-rate abuse or unwanted calls.",
+        "recommendations": [
+            "Deny for apps that do not need call initiation.",
+            "Review apps requesting CALL_PHONE and prefer in-app confirmation flows.",
+            "Monitor call logs for unexpected outgoing calls."
+        ],
+        "safe_alternatives": [
+            "System dialer",
+            "Trusted communication apps"
+        ]
+    },
+    {
+        "permission": "android.permission.CALL_PRIVILEGED",
+        "risk_type": "Privileged Call Control",
+        "severity": "critical",
+        "description": "Privileged ability to place calls without user confirmation. Intended for system-level apps; extremely dangerous in third-party hands.",
+        "recommendations": [
+            "Never grant to third-party apps; restrict to system apps only.",
+            "Remove any app claiming this permission unless signed by vendor.",
+            "Use official dialer and telephony services for call control."
+        ],
+        "safe_alternatives": [
+            "System dialer only"
+        ]
+    },
+    {
+        "permission": "android.permission.CAMERA",
+        "risk_type": "Camera Abuse Risk",
+        "severity": "high",
+        "description": "Provides access to device camera hardware. Unused declarations indicate potential for hidden photo/video capture.",
+        "recommendations": [
+            "Deny camera permission for apps without clear camera features.",
+            "Use system camera permission indicators and monitor for unexpected usage.",
+            "Prefer open-source or audited camera apps if camera access is required."
+        ],
+        "safe_alternatives": [
+            "Open Camera",
+            "HedgeCam",
+            "System Camera"
+        ]
+    },
+    {
+        "permission": "android.permission.CAPTURE_AUDIO_OUTPUT",
+        "risk_type": "Audio Capture/Interception Risk",
+        "severity": "high",
+        "description": "Allows capturing output audio from the device. Can be abused to record audio streams or eavesdrop on communication.",
+        "recommendations": [
+            "Restrict to trusted audio-processing or recording apps.",
+            "Avoid apps requesting this unless they explicitly need to capture system audio.",
+            "Monitor app permissions and network activity for audio data exfiltration."
+        ],
+        "safe_alternatives": [
+            "System audio APIs",
+            "Trusted recording apps"
+        ]
+    },
+    {
+        "permission": "android.permission.CAPTURE_SECURE_VIDEO_OUTPUT",
+        "risk_type": "Secure Video Capture Risk",
+        "severity": "critical",
+        "description": "Allows capturing secure video output (screen protected content). Strongly privileged and intended for system-level use only; misuse can leak protected content.",
+        "recommendations": [
+            "Do not grant to third-party apps — limited to system or OEM components.",
+            "Uninstall apps requesting this unless from vendor-signed sources.",
+            "Use official playback apps for protected content."
+        ],
+        "safe_alternatives": [
+            "Vendor DRM playback apps"
+        ]
+    },
+    {
+        "permission": "android.permission.CAPTURE_VIDEO_OUTPUT",
+        "risk_type": "Screen Capture Risk",
+        "severity": "high",
+        "description": "Allows capturing device screen video output. Can leak screen content, sensitive information, or credentials.",
+        "recommendations": [
+            "Grant only to screen-recording or streaming apps you trust.",
+            "Use system screen capture controls and indicators to monitor usage.",
+            "Avoid apps requesting this permission unnecessarily."
+        ],
+        "safe_alternatives": [
+            "System screen recorder",
+            "Trusted streaming apps"
+        ]
+    },
+    {
+        "permission": "android.permission.CHANGE_COMPONENT_ENABLED_STATE",
+        "risk_type": "Component Toggle Manipulation",
+        "severity": "high",
+        "description": "Allows an app to enable/disable components (activities, services) of other apps or itself, which can be used to hide malicious components or disable security features.",
+        "recommendations": [
+            "Grant only to trusted device-management or system apps.",
+            "Audit component changes and remove apps that toggle critical components unexpectedly.",
+            "Consider reinstalling apps that behave suspiciously."
+        ],
+        "safe_alternatives": [
+            "System package manager",
+            "MDM solutions"
+        ]
+    },
+    {
+        "permission": "android.permission.CHANGE_CONFIGURATION",
+        "risk_type": "Configuration Manipulation Risk",
+        "severity": "high",
+        "description": "Allows modification of device configuration (locale, UI modes). Malicious apps can change system behavior or degrade user experience.",
+        "recommendations": [
+            "Limit to system or well-known apps that need configuration changes.",
+            "Revoke this permission for apps that do not need to alter device settings.",
+            "Monitor configuration changes and uninstall apps causing unexpected changes."
+        ],
+        "safe_alternatives": [
+            "System settings",
+            "Trusted configuration tools"
+        ]
+    },
+    {
+        "permission": "android.permission.CHANGE_NETWORK_STATE",
+        "risk_type": "Network State Manipulation",
+        "severity": "medium",
+        "description": "Allows apps to modify network connectivity (enable/disable interfaces). Can be used to disrupt connectivity or circumvent network controls.",
+        "recommendations": [
+            "Grant only to network management or VPN apps you trust.",
+            "Monitor network toggling behavior and revoke for suspicious apps.",
+            "Use system settings or trusted network utilities."
+        ],
+        "safe_alternatives": [
+            "System network manager",
+            "Trusted VPN/network apps"
+        ]
+    },
+    {
+        "permission": "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+        "risk_type": "Wi-Fi Multicast Abuse",
+        "severity": "low",
+        "description": "Allows apps to enable multicast on Wi-Fi which can be used for media streaming or discovery. Usually harmless but unnecessary for many apps.",
+        "recommendations": [
+            "Allow only for media or discovery apps that require multicast.",
+            "Disable for apps that do not need local network discovery.",
+            "Monitor network activity when multicast is enabled."
+        ],
+        "safe_alternatives": [
+            "Trusted streaming/discovery apps"
+        ]
+    },
+    {
+        "permission": "android.permission.CHANGE_WIFI_STATE",
+        "risk_type": "Wi-Fi Control Risk",
+        "severity": "medium",
+        "description": "Allows apps to change Wi-Fi state (enable/disable, connect). Misuse can connect to rogue networks or disable connectivity.",
+        "recommendations": [
+            "Grant only to trusted connectivity or utility apps.",
+            "Monitor connections and avoid apps that change network without user consent.",
+            "Use system Wi-Fi settings for network management."
+        ],
+        "safe_alternatives": [
+            "System Wi-Fi manager",
+            "Trusted vendor apps"
+        ]
+    },
+    {
+        "permission": "android.permission.CLEAR_APP_CACHE",
+        "risk_type": "Cache Deletion Risk",
+        "severity": "medium",
+        "description": "Allows clearing app caches. Can be used by cleanup utilities but abused to remove evidence or degrade other apps.",
+        "recommendations": [
+            "Grant only to maintenance apps you trust.",
+            "Avoid cleanup apps that request broad cache access unnecessarily.",
+            "Use built-in storage management tools where possible."
+        ],
+        "safe_alternatives": [
+            "System storage manager",
+            "Trusted cleanup tools"
+        ]
+    },
+    {
+        "permission": "android.permission.CONTROL_LOCATION_UPDATES",
+        "risk_type": "Location Update Control Risk",
+        "severity": "high",
+        "description": "Allows controlling how location updates are delivered. Can be abused to intercept or modify location feed behavior.",
+        "recommendations": [
+            "Restrict to system/location provider services.",
+            "Do not grant to general-purpose apps.",
+            "Use system privacy settings to control location updates."
+        ],
+        "safe_alternatives": [
+            "System location services"
+        ]
+    },
+    {
+        "permission": "android.permission.DELETE_CACHE_FILES",
+        "risk_type": "Data Tampering Risk",
+        "severity": "medium",
+        "description": "Allows deleting cached files across apps. Can remove forensic evidence or disrupt app functionality if abused.",
+        "recommendations": [
+            "Limit to trusted maintenance/cleanup apps.",
+            "Avoid granting broadly unless necessary.",
+            "Prefer user-initiated cache clearing through system UI."
+        ],
+        "safe_alternatives": [
+            "System storage cleaner",
+            "Trusted cleanup apps"
+        ]
+    },
+    {
+        "permission": "android.permission.DELETE_PACKAGES",
+        "risk_type": "Package Removal Risk",
+        "severity": "high",
+        "description": "Allows an app to uninstall packages from the device. Dangerous if granted to malicious apps which can remove security tools.",
+        "recommendations": [
+            "Do not grant to third-party apps unless in controlled enterprise environments.",
+            "Limit uninstall capability to system or MDM apps.",
+            "Audit uninstall events and remove suspicious apps requesting this."
+        ],
+        "safe_alternatives": [
+            "System package manager",
+            "MDM uninstall features"
+        ]
+    },
+    {
+        "permission": "android.permission.DIAGNOSTIC",
+        "risk_type": "Diagnostic Telemetry & Control",
+        "severity": "high",
+        "description": "Allows access to diagnostic data and control interfaces. Can expose internal device information or allow privileged actions.",
+        "recommendations": [
+            "Use only for trusted diagnostic and vendor apps.",
+            "Avoid granting to consumer-level third-party apps.",
+            "Prefer official vendor diagnostic tools when diagnosing issues."
+        ],
+        "safe_alternatives": [
+            "Vendor diagnostic apps",
+            "Official support tools"
+        ]
+    },
+    {
+        "permission": "android.permission.DISABLE_KEYGUARD",
+        "risk_type": "Lock Screen Bypass Risk",
+        "severity": "high",
+        "description": "Allows an app to disable or bypass the keyguard (lock screen). Misuse can compromise device security.",
+        "recommendations": [
+            "Grant only to full-disk encryption or device management apps you trust.",
+            "Do not install apps that request lockscreen disabling without clear reason.",
+            "Monitor device lock behavior and revoke access if suspect."
+        ],
+        "safe_alternatives": [
+            "System device administration",
+            "MDM solutions"
+        ]
+    },
+    {
+        "permission": "android.permission.DUMP",
+        "risk_type": "System Dump & Information Disclosure",
+        "severity": "high",
+        "description": "Allows an app to retrieve internal system state and diagnostics. Can leak sensitive internal information if misused.",
+        "recommendations": [
+            "Only allow to debugging tools or vendor-signed diagnostic apps.",
+            "Avoid granting to regular third-party apps.",
+            "Use secure debugging channels and avoid exposing dumps publicly."
+        ],
+        "safe_alternatives": [
+            "Vendor debug tools",
+            "Official development tools"
+        ]
+    },
+    {
+        "permission": "android.permission.EXPAND_STATUS_BAR",
+        "risk_type": "UI Manipulation Risk",
+        "severity": "medium",
+        "description": "Allows expanding or collapsing the status bar and notifications. Could be used to hide or show UI elements without user consent.",
+        "recommendations": [
+            "Grant to UI or accessibility apps that require it, and ensure trust.",
+            "Revoke if apps manipulate notifications unexpectedly.",
+            "Monitor app interactions with the status bar."
+        ],
+        "safe_alternatives": [
+            "System UI controls",
+            "Trusted UI utilities"
+        ]
+    },
+    {
+        "permission": "android.permission.FACTORY_TEST",
+        "risk_type": "Factory Test Privilege Risk",
+        "severity": "high",
+        "description": "Grants access to factory test APIs for device testing. Typically system/OEM-level and can be abused to change low-level settings.",
+        "recommendations": [
+            "Restrict to vendor/test apps only.",
+            "Do not grant to third-party apps.",
+            "Use official factory tools for hardware testing."
+        ],
+        "safe_alternatives": [
+            "Vendor factory utilities"
+        ]
+    },
+    {
+        "permission": "android.permission.GET_ACCOUNTS",
+        "risk_type": "Account Enumeration Risk",
+        "severity": "high",
+        "description": "Allows apps to retrieve the list of accounts on the device. Can reveal identity and linked accounts if unnecessary.",
+        "recommendations": [
+            "Deny for apps that don't need to know device accounts.",
+            "Use OAuth and token-based identification instead of account enumeration.",
+            "Monitor apps requesting account lists and revoke if suspicious."
+        ],
+        "safe_alternatives": [
+            "OAuth-based authentication",
+            "Provider SDKs"
+        ]
+    },
+    {
+        "permission": "android.permission.GET_ACCOUNTS_PRIVILEGED",
+        "risk_type": "Privileged Account Access Risk",
+        "severity": "critical",
+        "description": "Privileged access to account management APIs. Intended for system or carrier apps and extremely sensitive.",
+        "recommendations": [
+            "Never grant to ordinary third-party apps.",
+            "Restrict to vendor/carrier-signed apps only.",
+            "Use secure account delegation patterns like OAuth for third-party access."
+        ],
+        "safe_alternatives": [
+            "System account manager",
+            "OAuth integrations"
+        ]
+    },
+    {
+        "permission": "android.permission.GET_PACKAGE_SIZE",
+        "risk_type": "Package Size Enumeration Risk",
+        "severity": "low",
+        "description": "Allows querying installed package sizes. Generally low risk but can be used for fingerprinting or telemetry.",
+        "recommendations": [
+            "Grant only if app needs to manage storage or show app sizes.",
+            "Avoid broad access for apps that do not require it.",
+            "Use system storage UI for size information when possible."
+        ],
+        "safe_alternatives": [
+            "System storage manager"
+        ]
+    },
+    {
+        "permission": "android.permission.GET_TASKS",
+        "risk_type": "Task/Activity Enumeration Risk",
+        "severity": "high",
+        "description": "Allows an app to obtain information about recent tasks and activities. Can be used to infer user behavior and screen contents.",
+        "recommendations": [
+            "Avoid granting this permission; it's deprecated for most apps.",
+            "Use documented, privacy-preserving APIs instead.",
+            "Remove apps that try to access recent tasks without clear reason."
+        ],
+        "safe_alternatives": [
+            "UsageStatsManager with proper consent"
+        ]
+    },
+    {
+        "permission": "android.permission.GLOBAL_SEARCH",
+        "risk_type": "Global Search Integration Risk",
+        "severity": "medium",
+        "description": "Allows interaction with global search services. Can expose search queries and user intent if misused.",
+        "recommendations": [
+            "Grant only to apps that legitimately extend search functionality.",
+            "Audit what search data is being transmitted to third parties.",
+            "Use system search providers for core search functionality."
+        ],
+        "safe_alternatives": [
+            "System search providers",
+            "Trusted search apps"
+        ]
+    },
+    {
+        "permission": "android.permission.INSTALL_LOCATION_PROVIDER",
+        "risk_type": "Location Provider Installation Risk",
+        "severity": "high",
+        "description": "Allows installing a location provider. Intended for system-level location/provider integrations and can be abused to inject malicious providers.",
+        "recommendations": [
+            "Restrict to system/OEM apps.",
+            "Do not grant to untrusted third-party apps.",
+            "Verify provider sources before installation."
+        ],
+        "safe_alternatives": [
+            "Vendor location providers"
+        ]
+    },
+    {
+        "permission": "android.permission.INSTALL_PACKAGES",
+        "risk_type": "Package Installation Risk",
+        "severity": "critical",
+        "description": "Allows an app to install packages. Can be exploited to install malicious apps silently if misused. Highly privileged.",
+        "recommendations": [
+            "Never grant to untrusted third-party apps.",
+            "Require user consent via package installer for app installs.",
+            "Use Play Protect and official stores for installations."
+        ],
+        "safe_alternatives": [
+            "Official app stores (Google Play)",
+            "Enterprise app deployment tools"
+        ]
+    },
+    {
+        "permission": "com.android.launcher.permission.INSTALL_SHORTCUT",
+        "risk_type": "Shortcut Creation Risk",
+        "severity": "low",
+        "description": "Allows creation of home-screen shortcuts. Usually harmless but can be used to create unwanted shortcuts or spam the launcher.",
+        "recommendations": [
+            "Allow for apps that legitimately add shortcuts and monitor behavior.",
+            "Remove shortcuts from unknown apps and uninstall if necessary.",
+            "Use launcher settings to manage shortcut permissions."
+        ],
+        "safe_alternatives": [
+            "System launcher",
+            "Trusted apps that add shortcuts"
+        ]
+    },
+    {
+        "permission": "android.permission.INTERNET",
+        "risk_type": "Network Communication Risk",
+        "severity": "medium",
+        "description": "Allows network access to the internet. Ubiquitous and necessary for many apps, but if unused it may indicate unnecessary telemetry or data exfiltration capability.",
+        "recommendations": [
+            "Grant only when the app requires online functionality.",
+            "Use firewall apps to monitor or block unwanted outgoing traffic.",
+            "Review app privacy policy for data collection behavior."
+        ],
+        "safe_alternatives": [
+            "Offline-capable apps",
+            "Trusted network-enabled apps"
+        ]
+    },
+    {
+        "permission": "android.permission.KILL_BACKGROUND_PROCESSES",
+        "risk_type": "Process Termination Risk",
+        "severity": "medium",
+        "description": "Allows an app to kill background processes of other apps. Can be used by task killers but may degrade system operation or be abused to hide malicious processes.",
+        "recommendations": [
+            "Avoid task-killer apps that request this unless you understand the effect.",
+            "Use system battery and process management tools instead.",
+            "Monitor app behavior that repeatedly kills processes."
+        ],
+        "safe_alternatives": [
+            "System battery optimization",
+            "Trusted maintenance tools"
+        ]
+    },
+    {
+        "permission": "android.permission.LOCATION_HARDWARE",
+        "risk_type": "Low-level Location Hardware Risk",
+        "severity": "high",
+        "description": "Allows direct access to location hardware features. Intended for system components or device vendors; misuse can access raw sensor data.",
+        "recommendations": [
+            "Do not grant to untrusted third-party apps.",
+            "Restrict to vendor-signed or system apps.",
+            "Use higher-level location APIs instead of direct hardware access."
+        ],
+        "safe_alternatives": [
+            "System location APIs"
+        ]
+    },
+    {
+        "permission": "android.permission.MANAGE_DOCUMENTS",
+        "risk_type": "Document Access & Manipulation Risk",
+        "severity": "high",
+        "description": "Allows management of documents and access to the Storage Access Framework. If abused, can read, modify, or delete user documents.",
+        "recommendations": [
+            "Grant only to trusted file managers or document providers.",
+            "Use SAF (Storage Access Framework) with user consent rather than broad document access.",
+            "Monitor file access logs for suspicious activity."
+        ],
+        "safe_alternatives": [
+            "Trusted file managers (Amaze, Ghost Commander)",
+            "System file picker"
+        ]
+    },
+    {
+        "permission": "android.permission.MASTER_CLEAR",
+        "risk_type": "Factory Reset Risk",
+        "severity": "critical",
+        "description": "Allows factory resetting the device. Extremely dangerous if granted to malicious apps as it erases user data.",
+        "recommendations": [
+            "Never grant to third-party apps; limit to system or MDM solutions.",
+            "Use device management consoles for remote wipe with proper authentication.",
+            "Monitor for apps requesting factory reset capability and remove them."
+        ],
+        "safe_alternatives": [
+            "System settings factory reset",
+            "MDM remote wipe features"
+        ]
+    },
+    {
+        "permission": "android.permission.MEDIA_CONTENT_CONTROL",
+        "risk_type": "Media Control Privilege",
+        "severity": "medium",
+        "description": "Allows apps to control media playback and receive transport controls. Useful for media apps but can be abused to hijack playback.",
+        "recommendations": [
+            "Grant to media players and known audio apps only.",
+            "Revoke for apps that unexpectedly control playback.",
+            "Monitor media control usage by installed apps."
+        ],
+        "safe_alternatives": [
+            "Trusted media players",
+            "System media controls"
+        ]
+    },
+    {
+        "permission": "android.permission.MODIFY_AUDIO_SETTINGS",
+        "risk_type": "Audio Settings Manipulation",
+        "severity": "medium",
+        "description": "Allows modification of global audio settings (volume, routing). Could be abused to mute alerts or modify device audio behavior.",
+        "recommendations": [
+            "Grant only to audio-focused apps (media players, VoIP).",
+            "Monitor volume changes and revoke permission if abused.",
+            "Prefer in-app audio controls rather than global changes when possible."
+        ],
+        "safe_alternatives": [
+            "System audio settings",
+            "Trusted media apps"
+        ]
+    },
+    {
+        "permission": "android.permission.MODIFY_PHONE_STATE",
+        "risk_type": "Telephony State Control Risk",
+        "severity": "critical",
+        "description": "Allows modification of telephony state and routing; intended for system or carrier apps. Misuse can disrupt calls and network behavior.",
+        "recommendations": [
+            "Do not grant to third-party apps; restrict to carrier/vendor apps.",
+            "Audit any app claiming this permission and verify signatures.",
+            "Use system telephony services for call and state management."
+        ],
+        "safe_alternatives": [
+            "Carrier-provided apps",
+            "Vendor telephony services"
+        ]
+    },
+    {
+        "permission": "android.permission.MOUNT_FORMAT_FILESYSTEMS",
+        "risk_type": "Filesystem Mount/Format Risk",
+        "severity": "critical",
+        "description": "Allows mounting and formatting of filesystems. Extremely privileged; can destroy data or alter storage.",
+        "recommendations": [
+            "Restrict to system and vendor utilities only.",
+            "Never grant to third-party apps.",
+            "Use official storage tools for formatting or mounting operations."
+        ],
+        "safe_alternatives": [
+            "System storage manager",
+            "Vendor tools"
+        ]
+    },
+    {
+        "permission": "android.permission.MOUNT_UNMOUNT_FILESYSTEMS",
+        "risk_type": "Filesystem Mount/Unmount Risk",
+        "severity": "critical",
+        "description": "Allows mounting or unmounting of filesystems. Misuse can disrupt access to storage and remove data.",
+        "recommendations": [
+            "Only allow for system or trusted vendor apps.",
+            "Avoid third-party apps requesting this permission.",
+            "Use system utilities for mount/unmount operations."
+        ],
+        "safe_alternatives": [
+            "System storage manager"
+        ]
+    },
+    {
+        "permission": "android.permission.NFC",
+        "risk_type": "NFC Interaction Risk",
+        "severity": "medium",
+        "description": "Allows basic use of NFC hardware. Can be used to interact with NFC tags or devices and, if unused, indicates unnecessary access.",
+        "recommendations": [
+            "Grant only to apps that legitimately use NFC (payments, readers).",
+            "Disable NFC when not needed and monitor tag interactions.",
+            "Use vendor-provided wallet apps for payments."
+        ],
+        "safe_alternatives": [
+            "Google Pay",
+            "Vendor wallet apps",
+            "Trusted NFC readers"
+        ]
+    },
+    {
+        "permission": "android.permission.PACKAGE_USAGE_STATS",
+        "risk_type": "Usage Analytics & Fingerprinting",
+        "severity": "high",
+        "description": "Allows access to app usage statistics and historical activity. Can reveal detailed user behavior patterns and be used for profiling.",
+        "recommendations": [
+            "Grant only to parental control, usage tracker, or device management apps you trust.",
+            "Avoid granting to general-purpose apps that do not need usage analytics.",
+            "Review and revoke access if usage data is being misused or exfiltrated."
+        ],
+        "safe_alternatives": [
+            "System Digital Wellbeing",
+            "Trusted usage tracking apps"
+        ]
+    },
+    {
+        "permission": "android.permission.PERSISTENT_ACTIVITY",
+        "risk_type": "Background Persistence Risk",
+        "severity": "medium",
+        "description": "Allows a process to remain persistent and not be killed. Can be used to keep malicious processes running in the background.",
+        "recommendations": [
+            "Allow only for long-running services that you trust (VoIP, media).",
+            "Monitor apps that persist unexpectedly and uninstall if suspicious.",
+            "Use battery optimization settings to limit persistent activities."
+        ],
+        "safe_alternatives": [
+            "System services",
+            "Trusted background process apps"
+        ]
+    },
+    {
+        "permission": "android.permission.PROCESS_OUTGOING_CALLS",
+        "risk_type": "Outgoing Call Monitoring/Manipulation",
+        "severity": "high",
+        "description": "Allows apps to monitor or modify outgoing calls. Abuse can result in call interception, redirection, or fraud.",
+        "recommendations": [
+            "Grant only to dialer or call-handling apps you trust.",
+            "Prefer user-confirmation flows for call initiation.",
+            "Revoke for apps that access outgoing call events without a valid reason."
+        ],
+        "safe_alternatives": [
+            "System dialer",
+            "Trusted communication apps"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_CALENDAR",
+        "risk_type": "Calendar Data Exposure",
+        "severity": "medium",
+        "description": "Allows reading calendar events. Calendar data can contain sensitive scheduling and contact information.",
+        "recommendations": [
+            "Grant only to calendar or scheduling apps you trust.",
+            "Avoid granting to apps without a clear need to access calendar data.",
+            "Review how calendar data is stored and shared by the app."
+        ],
+        "safe_alternatives": [
+            "Google Calendar",
+            "Trusted calendar apps"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_CALL_LOG",
+        "risk_type": "Call Log Privacy Risk",
+        "severity": "high",
+        "description": "Allows reading the device call log. Call logs can expose contact and call history which is sensitive.",
+        "recommendations": [
+            "Grant only to call management apps you trust.",
+            "Avoid apps that request call log access without clear functionality.",
+            "Monitor and revoke access if call log data appears to be uploaded."
+        ],
+        "safe_alternatives": [
+            "System call log",
+            "Trusted dialer apps"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_CONTACTS",
+        "risk_type": "Personal Data Collection Risk",
+        "severity": "high",
+        "description": "Allows reading contacts stored on the device. Contact lists contain personal data that can be exfiltrated or abused.",
+        "recommendations": [
+            "Deny contact read access unless the app legitimately needs it.",
+            "Use alternative flows (invite via link) rather than uploading full contacts.",
+            "Check app privacy policy for contact data handling."
+        ],
+        "safe_alternatives": [
+            "Signal",
+            "Telegram",
+            "Contacts access via explicit user action"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_EXTERNAL_STORAGE",
+        "risk_type": "File System Data Exposure",
+        "severity": "high",
+        "description": "Allows reading from external (shared) storage. Can access photos, documents, and other personal files if unnecessary.",
+        "recommendations": [
+            "Grant only to trusted file or media apps and prefer scoped storage when possible.",
+            "Use SAF (Storage Access Framework) to restrict file access to user-selected files.",
+            "Revoke and audit apps that access many files without justification."
+        ],
+        "safe_alternatives": [
+            "Scoped storage-enabled apps",
+            "Trusted file managers"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_FRAME_BUFFER",
+        "risk_type": "Frame Buffer Read/Screen Content Exposure",
+        "severity": "critical",
+        "description": "Allows reading the frame buffer (screen contents). Can expose everything displayed on screen including credentials and sensitive information.",
+        "recommendations": [
+            "Do not grant to third-party apps; restrict to system or debugging tools.",
+            "Uninstall apps requesting frame buffer access unless vendor-approved.",
+            "Use system screen capture facilities that show visible indicators."
+        ],
+        "safe_alternatives": [
+            "System screen capture (with indicators)"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_INPUT_STATE",
+        "risk_type": "Input State Eavesdropping",
+        "severity": "high",
+        "description": "Allows reading low-level input state which can reveal keystrokes or user interactions. Highly sensitive and privileged.",
+        "recommendations": [
+            "Restrict to system-level debugging and diagnostic apps only.",
+            "Never grant to general third-party apps.",
+            "Audit and remove any app attempting to access input state unnecessarily."
+        ],
+        "safe_alternatives": [
+            "System debugging tools"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_LOGS",
+        "risk_type": "System Log Exposure",
+        "severity": "high",
+        "description": "Allows reading system logs which can contain sensitive information and debug details. Can be abused to gather internal info.",
+        "recommendations": [
+            "Grant only to debugging or vendor tools with careful supervision.",
+            "Avoid giving this to typical third-party apps.",
+            "Use secure logging practices and filter sensitive information from logs."
+        ],
+        "safe_alternatives": [
+            "Vendor debug tools",
+            "Official diagnostic channels"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_PHONE_STATE",
+        "risk_type": "Device Identity & Telephony Risk",
+        "severity": "high",
+        "description": "Allows read access to phone state including IMEI, network operator, and call status. Can be used for device fingerprinting and tracking.",
+        "recommendations": [
+            "Grant only to telephony-related apps and trusted services.",
+            "Prefer retrieving minimal info and using privacy-preserving APIs.",
+            "Review what telephony data is uploaded and revoke access if unnecessary."
+        ],
+        "safe_alternatives": [
+            "System telephony APIs",
+            "Carrier apps"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_SMS",
+        "risk_type": "SMS Interception Risk",
+        "severity": "high",
+        "description": "Allows reading SMS messages including OTPs. Untrusted apps with this permission can exfiltrate sensitive messages.",
+        "recommendations": [
+            "Restrict to the default SMS app or trusted messaging apps.",
+            "Avoid granting to random apps; use SMS Retriever APIs for OTP retrieval.",
+            "Revoke immediately if SMS messages are observed being sent externally."
+        ],
+        "safe_alternatives": [
+            "System SMS app",
+            "Trusted messaging apps"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_SYNC_SETTINGS",
+        "risk_type": "Sync Configuration Exposure",
+        "severity": "low",
+        "description": "Allows reading sync settings for accounts. Generally low risk but can reveal which accounts sync data and their sync state.",
+        "recommendations": [
+            "Grant only to apps that manage sync behavior.",
+            "Avoid broad access for privacy-sensitive apps.",
+            "Use account-specific APIs with consent for sync operations."
+        ],
+        "safe_alternatives": [
+            "System sync settings",
+            "Trusted sync managers"
+        ]
+    },
+    {
+        "permission": "android.permission.READ_SYNC_STATS",
+        "risk_type": "Sync Activity Profiling",
+        "severity": "low",
+        "description": "Allows reading statistics about sync operations. Low risk but can be used to infer user behavior related to account syncs.",
+        "recommendations": [
+            "Limit to diagnostic or sync-control apps.",
+            "Do not grant to apps that do not require sync diagnostics.",
+            "Monitor usage of sync stats by installed apps."
+        ],
+        "safe_alternatives": [
+            "System sync utilities"
+        ]
+    },
+    {
+        "permission": "com.android.voicemail.permission.READ_VOICEMAIL",
+        "risk_type": "Voicemail Privacy Risk",
+        "severity": "high",
+        "description": "Allows reading voicemails. Sensitive voice content can be exposed if the app is untrusted.",
+        "recommendations": [
+            "Only use carrier or official voicemail apps with this permission.",
+            "Avoid apps that request voicemail access without a direct need.",
+            "Review voicemail upload or backup behavior."
+        ],
+        "safe_alternatives": [
+            "Carrier voicemail app",
+            "System voicemail handler"
+        ]
+    },
+    {
+        "permission": "android.permission.REBOOT",
+        "risk_type": "Device Reboot Control",
+        "severity": "critical",
+        "description": "Allows an app to programmatically reboot the device. Dangerous if misused to disrupt device availability.",
+        "recommendations": [
+            "Restrict to system or vendor-signed apps only.",
+            "Never grant to ordinary third-party apps.",
+            "Use proper device management channels for controlled reboots."
+        ],
+        "safe_alternatives": [
+            "System reboot utilities",
+            "MDM-managed reboots"
+        ]
+    },
+    {
+        "permission": "android.permission.RECEIVE_BOOT_COMPLETED",
+        "risk_type": "Boot Persistence Risk",
+        "severity": "medium",
+        "description": "Allows an app to receive boot completion broadcasts and start on boot. Can be used to achieve persistence and run code automatically.",
+        "recommendations": [
+            "Grant only to apps that legitimately need to auto-start (e.g., alarm apps).",
+            "Disable auto-start for apps you do not want running on boot.",
+            "Monitor apps that repeatedly start at boot for suspicious persistence."
+        ],
+        "safe_alternatives": [
+            "System scheduled jobs (WorkManager)",
+            "Trusted alarm apps"
+        ]
+    },
+    {
+        "permission": "android.permission.RECEIVE_MMS",
+        "risk_type": "MMS Reception Risk",
+        "severity": "high",
+        "description": "Allows receiving MMS messages. Can be abused to receive malicious payloads or hidden content.",
+        "recommendations": [
+            "Use trusted carrier/messaging apps to handle MMS.",
+            "Avoid giving to apps that don't provide messaging features.",
+            "Monitor for unexpected MMS payload uploads."
+        ],
+        "safe_alternatives": [
+            "Carrier MMS app",
+            "Official messaging apps"
+        ]
+    },
+    {
+        "permission": "android.permission.RECEIVE_SMS",
+        "risk_type": "SMS Reception & Interception",
+        "severity": "high",
+        "description": "Allows receiving SMS messages. Apps with this permission can intercept SMS messages including sensitive codes.",
+        "recommendations": [
+            "Keep SMS receiving limited to the default messaging app.",
+            "Use SMS Retriever or confirmation API for OTP handling rather than general SMS read.",
+            "Revoke for apps that appear to read SMS unnecessarily."
+        ],
+        "safe_alternatives": [
+            "System SMS app",
+            "Trusted OTP handling APIs"
+        ]
+    },
+    {
+        "permission": "android.permission.RECEIVE_WAP_PUSH",
+        "risk_type": "WAP Push Reception Risk",
+        "severity": "high",
+        "description": "Allows receiving WAP push messages. Can be used for hidden pushes or spam; historically abused for unsolicited content.",
+        "recommendations": [
+            "Limit to carrier or messaging provider apps.",
+            "Avoid apps that request WAP push handling without justification.",
+            "Monitor for suspicious push messages and uninstall offending apps."
+        ],
+        "safe_alternatives": [
+            "Carrier messaging",
+            "Official MMS apps"
+        ]
+    },
+    {
+        "permission": "android.permission.RECORD_AUDIO",
+        "risk_type": "Audio Surveillance Risk",
+        "severity": "high",
+        "description": "Allows recording audio from the microphone. If unused but declared, it may indicate potential for eavesdropping.",
+        "recommendations": [
+            "Deny microphone access for apps that have no audio features.",
+            "Use system indicators and permissions to detect background recording.",
+            "Prefer apps with transparent privacy practices and local-only processing."
+        ],
+        "safe_alternatives": [
+            "Trusted recording apps",
+            "System voice recorder"
+        ]
+    },
+    {
+        "permission": "android.permission.REORDER_TASKS",
+        "risk_type": "Task Stack Manipulation",
+        "severity": "medium",
+        "description": "Allows an app to reorder tasks (bring certain activities to foreground). Can be used to hijack UI focus or craft phishing overlays.",
+        "recommendations": [
+            "Grant only to apps that legitimately manage task stacks (launchers, productivity tools).",
+            "Audit apps that reorder tasks for unexpected behavior.",
+            "Use system security indicators to detect task hijacking."
+        ],
+        "safe_alternatives": [
+            "Launchers from trusted developers",
+            "System UI controls"
+        ]
+    },
+    {
+        "permission": "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+        "risk_type": "Battery Optimization Bypass",
+        "severity": "medium",
+        "description": "Allows an app to request exclusion from battery optimizations and run freely in background. Can be used by malicious apps to persist.",
+        "recommendations": [
+            "Allow only for apps that truly need persistent background execution (navigation, fitness).",
+            "Review which apps are excluded from battery optimizations and revoke if unnecessary.",
+            "Prefer WorkManager and scheduled jobs over continuous background execution."
+        ],
+        "safe_alternatives": [
+            "WorkManager",
+            "System battery optimization"
+        ]
+    },
+    {
+        "permission": "android.permission.REQUEST_INSTALL_PACKAGES",
+        "risk_type": "Unknown App Installation Risk",
+        "severity": "high",
+        "description": "Allows an app to prompt installation of APKs from unknown sources. Can be abused to trick users into installing malware.",
+        "recommendations": [
+            "Do not enable installation from unknown sources for untrusted apps.",
+            "Use Play Store or trusted enterprise distribution methods for installations.",
+            "Verify APK signatures and source before installing."
+        ],
+        "safe_alternatives": [
+            "Play Store",
+            "Enterprise app deployment systems"
+        ]
+    },
+    {
+        "permission": "android.permission.RESTART_PACKAGES",
+        "risk_type": "Process Restart Control",
+        "severity": "medium",
+        "description": "Allows restarting of application packages. Can be used to interfere with other applications or hide process activity.",
+        "recommendations": [
+            "Grant only to maintenance or device management apps you trust.",
+            "Avoid granting to apps that disrupt normal operation by restarting packages.",
+            "Use system process controls for package management."
+        ],
+        "safe_alternatives": [
+            "System process manager",
+            "Vendor tools"
+        ]
+    },
+    {
+        "permission": "android.permission.SEND_RESPOND_VIA_MESSAGE",
+        "risk_type": "Automated Response Risk",
+        "severity": "medium",
+        "description": "Allows sending quick responses to calls or messages. If misused, it could automate replies without user knowledge.",
+        "recommendations": [
+            "Grant only to messaging or telephony apps that provide explicit response features.",
+            "Audit automatic message sending behavior.",
+            "Disable automated responses for suspicious apps."
+        ],
+        "safe_alternatives": [
+            "System dialer",
+            "Trusted messaging apps"
+        ]
+    },
+    {
+        "permission": "android.permission.SEND_SMS",
+        "risk_type": "SMS Sending Abuse",
+        "severity": "critical",
+        "description": "Allows an app to send SMS messages. Misuse can lead to premium-rate fraud, spam, or leakage of sensitive data via SMS.",
+        "recommendations": [
+            "Deny or tightly control SMS-sending permissions; prefer explicit user confirmation for sending SMS.",
+            "Use in-app confirmation and avoid silent sends.",
+            "Monitor billing and message logs for unexpected outgoing messages."
+        ],
+        "safe_alternatives": [
+            "Trusted messaging apps (Signal)",
+            "System SMS app"
+        ]
+    },
+    {
+        "permission": "com.android.alarm.permission.SET_ALARM",
+        "risk_type": "Alarm Scheduling Risk",
+        "severity": "low",
+        "description": "Allows apps to set alarms. Generally benign for alarm and calendar apps but unnecessary for many other apps.",
+        "recommendations": [
+            "Grant only to apps that provide legitimate alarm or reminder functionality.",
+            "Use system alarm manager for critical timing needs.",
+            "Disable alarms set by untrusted apps."
+        ],
+        "safe_alternatives": [
+            "System alarm/clock app",
+            "Google Calendar reminders"
+        ]
+    },
+    {
+        "permission": "android.permission.SET_ALWAYS_FINISH",
+        "risk_type": "Activity Finish Policy Manipulation",
+        "severity": "medium",
+        "description": "Allows an app to control whether activities are finished as soon as the user leaves them. Can degrade app behavior and be misused to manipulate app lifecycle.",
+        "recommendations": [
+            "Avoid granting unless required by testing or specific lifecycle control use cases.",
+            "Monitor apps that change lifecycle policies unexpectedly.",
+            "Use system developer tools for lifecycle management."
+        ],
+        "safe_alternatives": [
+            "Developer tools",
+            "System settings"
+        ]
+    },
+    {
+        "permission": "android.permission.SET_ANIMATION_SCALE",
+        "risk_type": "UI Performance Manipulation",
+        "severity": "low",
+        "description": "Allows changing animation scale parameters system-wide which can affect user experience. Typically used for debugging or performance tools.",
+        "recommendations": [
+            "Limit use to developer or performance apps.",
+            "Avoid granting to general apps that alter system-wide UI settings.",
+            "Use developer settings for animation scale adjustments."
+        ],
+        "safe_alternatives": [
+            "Developer options",
+            "System UI settings"
+        ]
+    },
+    {
+        "permission": "android.permission.SET_DEBUG_APP",
+        "risk_type": "Debug Privilege Risk",
+        "severity": "high",
+        "description": "Allows the app to be set as the debug app, enabling debugging and bypassing certain protections. Dangerous if misused.",
+        "recommendations": [
+            "Only use in a controlled development environment.",
+            "Do not enable for production devices or untrusted apps.",
+            "Remove debug settings when not actively debugging."
+        ],
+        "safe_alternatives": [
+            "Android Studio and ADB-debugging tools"
+        ]
+    },
+    {
+        "permission": "android.permission.SET_PREFERRED_APPLICATIONS",
+        "risk_type": "Default App Manipulation",
+        "severity": "medium",
+        "description": "Allows setting preferred apps for certain actions. Can be abused to make malicious apps default handlers for intents.",
+        "recommendations": [
+            "Only allow trusted apps to set defaults.",
+            "Review default app settings and reset if unexpected changes occur.",
+            "Prefer user-driven default selection dialogs instead of silent setting."
+        ],
+        "safe_alternatives": [
+            "System default app picker",
+            "Trusted apps"
+        ]
+    },
+    {
+        "permission": "android.permission.SET_PROCESS_LIMIT",
+        "risk_type": "Process Control Risk",
+        "severity": "medium",
+        "description": "Allows limiting the number of background processes, which can affect system performance and app behavior. Typically used for debugging or testing.",
+        "recommendations": [
+            "Restrict this to developer tools and avoid enabling in production.",
+            "Do not grant to third-party apps that can degrade device performance.",
+            "Use built-in performance controls where available."
+        ],
+        "safe_alternatives": [
+            "Developer settings",
+            "System performance tools"
+        ]
+    },
+    {
+        "permission": "android.permission.SET_TIME",
+        "risk_type": "System Time Manipulation Risk",
+        "severity": "high",
+        "description": "Allows setting the system clock time. Malicious changes can affect time-based authentication, logs, and scheduled tasks.",
+        "recommendations": [
+            "Grant only to system or vendor apps with strict controls.",
+            "Avoid granting to general apps; verify developer and vendor credentials if requested.",
+            "Use network time synchronization to detect tampering."
+        ],
+        "safe_alternatives": [
+            "Network Time Protocol (NTP)",
+            "System settings"
+        ]
+    },
+    {
+        "permission": "android.permission.SET_TIME_ZONE",
+        "risk_type": "Timezone Manipulation Risk",
+        "severity": "medium",
+        "description": "Allows modifying the system time zone. Can cause scheduling confusion and affect timed security mechanisms if misused.",
+        "recommendations": [
+            "Limit to system or device management apps.",
+            "Avoid granting to unrelated third-party apps.",
+            "Monitor for unexpected timezone changes."
+        ],
+        "safe_alternatives": [
+            "System Date & Time settings",
+            "Developer tools"
+        ]
+    },
+    {
+        "permission": "android.permission.SET_WALLPAPER",
+        "risk_type": "Wallpaper Change Risk",
+        "severity": "low",
+        "description": "Allows changing the home screen or lock screen wallpaper. Typically benign for customization apps but unnecessary for others.",
+        "recommendations": [
+            "Allow only for customization apps that provide wallpaper features.",
+            "Review apps that frequently change wallpaper and revoke if suspicious.",
+            "Use system wallpaper picker for trusted changes."
+        ],
+        "safe_alternatives": [
+            "System wallpaper picker",
+            "Trusted customization apps"
+        ]
+    },
+    {
+        "permission": "android.permission.SET_WALLPAPER_HINTS",
+        "risk_type": "Wallpaper Hints Manipulation",
+        "severity": "low",
+        "description": "Allows apps to provide hints about how wallpapers should be displayed. Harmless for wallpaper providers but useless for most apps.",
+        "recommendations": [
+            "Grant only to legitimate wallpaper or theming apps.",
+            "Remove wallpaper-related permissions from non-customization apps.",
+            "Prefer system theming for consistent behavior."
+        ],
+        "safe_alternatives": [
+            "System theming",
+            "Trusted wallpaper apps"
+        ]
+    },
+    {
+        "permission": "android.permission.SIGNAL_PERSISTENT_PROCESSES",
+        "risk_type": "Persistent Process Signaling",
+        "severity": "medium",
+        "description": "Allows signaling persistent processes to the system. Can be used to keep processes alive or coordinate persistent services.",
+        "recommendations": [
+            "Grant only to trusted system or background service apps.",
+            "Monitor for apps abusing persistent process signaling to remain hidden.",
+            "Use proper background job scheduling APIs for long-running tasks."
+        ],
+        "safe_alternatives": [
+            "WorkManager",
+            "System background services"
+        ]
+    },
+    {
+        "permission": "android.permission.STATUS_BAR",
+        "risk_type": "Status Bar Control Risk",
+        "severity": "medium",
+        "description": "Allows modification of status bar behavior and content. Can be used to hide notifications, create overlays, or spoof UI.",
+        "recommendations": [
+            "Limit to trusted UI/launcher apps that legitimately alter status bar behavior.",
+            "Revoke access for apps that create deceptive overlays or hide notifications.",
+            "Monitor status bar interactions from newly installed apps."
+        ],
+        "safe_alternatives": [
+            "System UI",
+            "Trusted launcher apps"
+        ]
+    },
+    {
+        "permission": "android.permission.SYSTEM_ALERT_WINDOW",
+        "risk_type": "Overlay & Phishing Risk",
+        "severity": "high",
+        "description": "Allows apps to create overlays on top of other apps (draw over other apps). Overlays can be used for phishing, clickjacking, or hiding UI elements.",
+        "recommendations": [
+            "Grant only to trusted apps (chat heads, screen dimmers) and review overlay content.",
+            "Disable overlay permission for apps that exhibit suspicious behavior.",
+            "Prefer in-app notifications or system-level UI instead of overlays."
+        ],
+        "safe_alternatives": [
+            "System notifications",
+            "Trusted overlay apps (e.g., well-known chat heads)"
+        ]
+    },
+    {
+        "permission": "android.permission.TRANSMIT_IR",
+        "risk_type": "Infrared Transmission Risk",
+        "severity": "low",
+        "description": "Allows transmitting infrared signals (used by remote control apps). Harmless for remote control apps but unnecessary otherwise.",
+        "recommendations": [
+            "Grant only to remote-control or device-control apps that need IR.",
+            "Monitor which devices are being controlled and remove untrusted apps.",
+            "Use vendor-provided remote apps for device control."
+        ],
+        "safe_alternatives": [
+            "Trusted remote control apps",
+            "Vendor remote apps"
+        ]
+    },
+    {
+        "permission": "com.android.launcher.permission.UNINSTALL_SHORTCUT",
+        "risk_type": "Shortcut Removal Risk",
+        "severity": "low",
+        "description": "Allows removing home-screen shortcuts. Usually benign but can be used to remove other apps' shortcuts.",
+        "recommendations": [
+            "Grant only to apps managing shortcuts or launcher integrations.",
+            "Avoid apps that manipulate other apps' shortcuts without user consent.",
+            "Use launcher settings to manage shortcuts."
+        ],
+        "safe_alternatives": [
+            "System launcher",
+            "Trusted launcher apps"
+        ]
+    },
+    {
+        "permission": "android.permission.UPDATE_DEVICE_STATS",
+        "risk_type": "Device Statistics Modification",
+        "severity": "medium",
+        "description": "Allows updating device statistics reported to system services. Can skew telemetry and obscure real device health.",
+        "recommendations": [
+            "Grant only to system or vendor diagnostic apps.",
+            "Avoid third-party apps that change device stats.",
+            "Use official tools for device health reporting."
+        ],
+        "safe_alternatives": [
+            "Vendor diagnostic apps",
+            "System tools"
+        ]
+    },
+    {
+        "permission": "android.permission.USE_FINGERPRINT",
+        "risk_type": "Biometric Authentication Risk",
+        "severity": "high",
+        "description": "Allows using fingerprint hardware for authentication. While not exposing raw biometric data, misuse could degrade authentication integrity if the app is untrusted.",
+        "recommendations": [
+            "Allow biometric usage only for apps that require secure authentication and are reputable.",
+            "Prefer platform biometric prompts and APIs rather than custom biometric implementations.",
+            "Do not grant to apps that request fingerprint access without clear need."
+        ],
+        "safe_alternatives": [
+            "Platform biometric APIs",
+            "Trusted authentication apps"
+        ]
+    },
+    {
+        "permission": "android.permission.USE_SIP",
+        "risk_type": "SIP Telephony Risk",
+        "severity": "medium",
+        "description": "Allows using SIP (VoIP) services. Useful for VoIP apps but can be exploited for call origination or eavesdropping if misused.",
+        "recommendations": [
+            "Grant only to trusted VoIP apps.",
+            "Monitor SIP traffic and avoid unknown SIP endpoints.",
+            "Use well-known VoIP clients with robust security practices."
+        ],
+        "safe_alternatives": [
+            "Signal (calls)",
+            "Jitsi",
+            "Trusted SIP clients"
+        ]
+    },
+    {
+        "permission": "android.permission.VIBRATE",
+        "risk_type": "Notification Behavior Risk",
+        "severity": "low",
+        "description": "Allows control of the device vibration motor. Typically harmless but unnecessary for apps without notification or alert needs.",
+        "recommendations": [
+            "Grant only to apps that legitimately notify users.",
+            "Disable vibration for apps that misuse alert behavior.",
+            "Use system notification channels to control vibration."
+        ],
+        "safe_alternatives": [
+            "System notifications",
+            "Trusted messaging apps"
+        ]
+    },
+    {
+        "permission": "android.permission.WAKE_LOCK",
+        "risk_type": "Power Abuse & Persistence Risk",
+        "severity": "medium",
+        "description": "Allows an app to keep the device awake, potentially draining battery if abused to run background tasks continuously.",
+        "recommendations": [
+            "Avoid granting wake locks to apps that do not need persistent background processing.",
+            "Prefer scheduled jobs (WorkManager) and background execution limits.",
+            "Monitor battery usage and revoke permissions for abusers."
+        ],
+        "safe_alternatives": [
+            "WorkManager",
+            "System background scheduling"
+        ]
+    },
+    {
+        "permission": "android.permission.WRITE_APN_SETTINGS",
+        "risk_type": "Network Configuration Manipulation",
+        "severity": "critical",
+        "description": "Allows modification of APN (mobile network) settings. Can disrupt connectivity or redirect data through malicious APNs.",
+        "recommendations": [
+            "Restrict strictly to vendor/carrier-signed apps.",
+            "Do not grant to ordinary third-party apps.",
+            "Use carrier tools or system settings to manage APNs."
+        ],
+        "safe_alternatives": [
+            "Carrier settings",
+            "System APN manager"
+        ]
+    },
+    {
+        "permission": "android.permission.WRITE_CALENDAR",
+        "risk_type": "Calendar Manipulation Risk",
+        "severity": "medium",
+        "description": "Allows creating or modifying calendar events. Can be abused to inject spam events or manipulate schedules.",
+        "recommendations": [
+            "Grant only to calendar apps or trusted schedulers.",
+            "Review events created by apps and revoke if spammy.",
+            "Prefer user-confirmed calendar additions."
+        ],
+        "safe_alternatives": [
+            "Google Calendar",
+            "Trusted calendar apps"
+        ]
+    },
+    {
+        "permission": "android.permission.WRITE_CALL_LOG",
+        "risk_type": "Call Log Tampering Risk",
+        "severity": "high",
+        "description": "Allows writing to the call log, potentially modifying call history. Can be abused to cover tracks or inject fraudulent entries.",
+        "recommendations": [
+            "Grant only to dialer or call-management apps you fully trust.",
+            "Avoid third-party apps that request call log writes unnecessarily.",
+            "Monitor call log changes and revoke access for suspicious apps."
+        ],
+        "safe_alternatives": [
+            "System dialer",
+            "Trusted call management apps"
+        ]
+    },
+    {
+        "permission": "android.permission.WRITE_CONTACTS",
+        "risk_type": "Contact Tampering Risk",
+        "severity": "high",
+        "description": "Allows adding, modifying, or deleting contacts. Misuse can corrupt contact lists or inject spam contacts.",
+        "recommendations": [
+            "Grant only to contact-syncing or backup apps you trust.",
+            "Use selective exports/imports rather than broad write access when possible.",
+            "Back up contacts before granting any app write access."
+        ],
+        "safe_alternatives": [
+            "Official contact backup apps",
+            "System contacts"
+        ]
+    },
+    {
+        "permission": "android.permission.WRITE_EXTERNAL_STORAGE",
+        "risk_type": "File System Data Modification",
+        "severity": "high",
+        "description": "Allows writing to external (shared) storage. Can modify or delete user files and plant malicious files if unnecessary.",
+        "recommendations": [
+            "Prefer scoped storage or SAF over broad external storage writes.",
+            "Grant to trusted apps that need to save media or documents and review file operations.",
+            "Revoke and audit apps that create suspicious files or exfiltrate data."
+        ],
+        "safe_alternatives": [
+            "Scoped storage-enabled apps",
+            "Trusted file managers"
+        ]
+    },
+    {
+        "permission": "android.permission.WRITE_GSERVICES",
+        "risk_type": "Google Services Settings Modification",
+        "severity": "high",
+        "description": "Allows modification of Google services settings. Potentially sensitive and should be restricted to system or vendor apps.",
+        "recommendations": [
+            "Restrict to system/vendor-signed apps only.",
+            "Avoid granting to third-party apps.",
+            "Use system settings for Google services configuration."
+        ],
+        "safe_alternatives": [
+            "System settings",
+            "Trusted vendor apps"
+        ]
+    },
+    {
+        "permission": "android.permission.WRITE_SECURE_SETTINGS",
+        "risk_type": "Secure Settings Manipulation",
+        "severity": "critical",
+        "description": "Allows modification of secure system settings. Highly privileged and can compromise device security if misused.",
+        "recommendations": [
+            "Never grant to third-party apps; limit to system or vendor-signed apps.",
+            "Use device owner (MDM) or vendor tools for secure settings changes.",
+            "Audit any app requesting this permission and remove if not vendor-signed."
+        ],
+        "safe_alternatives": [
+            "System settings",
+            "MDM tools"
+        ]
+    },
+    {
+        "permission": "android.permission.WRITE_SETTINGS",
+        "risk_type": "System Settings Modification",
+        "severity": "high",
+        "description": "Allows modification of global system settings. Can change behavior of device features and privacy settings.",
+        "recommendations": [
+            "Grant only to apps that need to modify settings with explicit user consent.",
+            "Review settings changed by apps and revoke if unexpected.",
+            "Prefer user-driven setting changes through system UI."
+        ],
+        "safe_alternatives": [
+            "System settings",
+            "Trusted configuration apps"
+        ]
+    },
+    {
+        "permission": "android.permission.WRITE_SYNC_SETTINGS",
+        "risk_type": "Sync Behavior Manipulation",
+        "severity": "medium",
+        "description": "Allows modification of sync settings for accounts. Can enable or disable syncing without user knowledge.",
+        "recommendations": [
+            "Grant only to trusted sync manager apps.",
+            "Avoid giving to apps that alter sync policies silently.",
+            "Monitor sync configuration changes and revert if suspicious."
+        ],
+        "safe_alternatives": [
+            "System sync settings",
+            "Trusted sync apps"
+        ]
+    },
+    {
+        "permission": "com.android.voicemail.permission.WRITE_VOICEMAIL",
+        "risk_type": "Voicemail Modification Risk",
+        "severity": "high",
+        "description": "Allows writing voicemails. Should be restricted to voicemail provider or carrier apps to avoid tampering.",
+        "recommendations": [
+            "Use official carrier apps for voicemail handling.",
+            "Do not grant to random third-party apps.",
+            "Monitor voicemail content for unexpected uploads or changes."
+        ],
+        "safe_alternatives": [
+            "Carrier voicemail app",
+            "System voicemail handler"
+        ]
+    }
+]
