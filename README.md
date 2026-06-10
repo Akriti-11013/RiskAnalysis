@@ -46,10 +46,6 @@ The application provides:
 
 ![Permission breakdown screenshot](app/static/4.png)
 
-### Live walkthrough
-
-![RiskInDroid demo](docs/demo/web.gif)
-
 ## Requirements
 
 - Python 3.9+
