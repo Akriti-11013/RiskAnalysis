@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiskInDroid Security Assistant</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/jquery@3.5.0/dist/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Droid+Sans+Mono">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+<body>
+<div class="hud-overlay">
+    <div class="hud-node hud-node--shield"><span>Secure perimeter</span></div>
+    <div class="hud-node hud-node--lock"><span>Permission vault</span></div>
+    <div class="hud-node hud-node--terminal"><span>Threat scan</span></div>
+    <div class="hud-node hud-node--packet"><span>Audit pulse</span></div>
+</div>
+<div class="container">
+    <header class="app-header">
+        <p class="eyebrow">Security operations center</p>
+        <h1>RiskInDroid AI Chat</h1>
+        <p class="app-tagline">Ask about Android permission risk, submit an APK for contextual review, or get a vulnerability summary.</p>
+        <div class="page-actions">
+            <a class="back-link" href="/">← Back to Dashboard</a>
+            <a class="btn btn-sm btn-outline" href="{{ url_for('results') }}">View Results</a>
+        </div>
+    </header>
+
+    <section class="page-card">
+        <div class="chat-container">
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot-message">
+                    <strong>Welcome to RiskInDroid AI.</strong><br>
+                    Upload an APK or ask a question about permission risk to start your assessment.
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <form id="chat-form" class="chat-input-form" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+                        <label for="apk-file" class="btn-file">📎 Upload APK</label>
+                        <input type="file" id="apk-file" name="file" accept=".apk" />
+                    </div>
+                    <input type="text" id="user-input" class="text-input" placeholder="Ask about permission risk or upload an APK..." required>
+                    <button type="submit" class="btn-send">Send Analysis</button>
+                </form>
+                <div id="file-name-display"></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+    $(document).ready(function() {
+        const chatMessages = $('#chat-messages');
+        const chatForm = $('#chat-form');
+        const userInput = $('#user-input');
+        const apkFile = $('#apk-file');
+        const fileNameDisplay = $('#file-name-display');
+
+        apkFile.on('change', function() {
+            if (this.files[0]) {
+                fileNameDisplay.text('Selected: ' + this.files[0].name);
+            } else {
+                fileNameDisplay.text('');
+            }
+        });
+
+        function appendMessage(role, text) {
+            const messageClass = role === 'user' ? 'user-message' : 'bot-message';
+            const messageDiv = $('<div class="message"></div>').addClass(messageClass);
+            if (role === 'bot') {
+                messageDiv.html(marked.parse(text));
+            } else {
+                messageDiv.text(text);
+            }
+            chatMessages.append(messageDiv);
+            chatMessages.scrollTop(chatMessages[0].scrollHeight);
+        }
+
+        chatForm.on('submit', function(e) {
+            e.preventDefault();
+            const text = userInput.val().trim();
+            const file = apkFile[0].files[0];
+            if (!text && !file) return;
+
+            if (file) {
+                chatMessages.empty();
+                chatMessages.append('<div class="message bot-message"><strong>🔄 New APK detected:</strong> Starting fresh analysis...</div>');
+            }
+
+            if (text) appendMessage('user', text);
+            else appendMessage('user', 'Uploaded APK: ' + file.name);
+
+            userInput.val('');
+            apkFile.val('');
+            fileNameDisplay.text('');
+
+            const formData = new FormData();
+            if (text) formData.append('message', text);
+            if (file) formData.append('file', file);
+
+            const loadingId = 'loading-' + Date.now();
+            chatMessages.append('<div id="' + loadingId + '" class="message bot-message loading">Generating security insights...</div>');
+            chatMessages.scrollTop(chatMessages[0].scrollHeight);
+
+            $.ajax({
+                url: '/chatbot',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(data) {
+                    $('#' + loadingId).remove();
+                    appendMessage('bot', data.response);
+                },
+                error: function(xhr) {
+                    $('#' + loadingId).remove();
+                    let errorMsg = 'Pipeline error occurred.';
+                    if (xhr.responseJSON) {
+                        errorMsg = typeof xhr.responseJSON === 'string' ? xhr.responseJSON : (xhr.responseJSON.response || JSON.stringify(xhr.responseJSON));
+                    }
+                    appendMessage('bot', errorMsg);
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

@@ -370,8 +370,8 @@ class RiskInDroid(object):
         # Training targets.
         _targets = numpy.concatenate(
             (
-                numpy.full(len(_malware_set), _malware_set[0].type, dtype="S7"),
-                numpy.full(len(_goodware_set), _goodware_set[0].type, dtype="S8"),
+                numpy.full(len(_malware_set), _malware_set[0].type, dtype=object),
+                numpy.full(len(_goodware_set), _goodware_set[0].type, dtype=object),
             )
         )
 
@@ -412,8 +412,8 @@ class RiskInDroid(object):
         # Training targets (targets are the same for every training set).
         _targets = numpy.concatenate(
             (
-                numpy.full(len(_malware_set), _malware_set[0].type, dtype="S7"),
-                numpy.full(len(_goodware_set_1), _goodware_set_1[0].type, dtype="S8"),
+                numpy.full(len(_malware_set), _malware_set[0].type, dtype=object),
+                numpy.full(len(_goodware_set_1), _goodware_set_1[0].type, dtype=object),
             )
         )
 

@@ -14,21 +14,39 @@ from sqlalchemy import cast
 from sqlalchemy.sql import text
 from werkzeug.exceptions import BadRequest, UnprocessableEntity
 from werkzeug.utils import secure_filename
+from groq import Groq
+from dotenv import load_dotenv
+
+load_dotenv()
+client = Groq()
 
 ALLOWED_EXTENSIONS = {"apk", "zip"}
 recommended_json = {}
+info_json = {}
 
 def create_app():
     global recommended_json
+    global info_json
     _json = []
-    with open('./risk_permissions.json', 'r') as file:
+    with open(
+        os.path.join(os.path.dirname(os.path.realpath(__file__)), "risk_permissions.json"),
+        "r",
+    ) as file:
         _json = json.load(file)
 
     for i in range(len(_json)):
         recommended_json[_json[i]['permission'].split('.')[-1]] = _json[i]
 
-    app = Flask(__name__)
+    with open(
+        os.path.join(os.path.dirname(os.path.realpath(__file__)), "info.json"),
+        "r",
+    ) as file:
+        _info_list = json.load(file)
+        for item in _info_list:
+            info_json[item["permission"]] = item
 
+    app = Flask(__name__)
+    app.config["SECRET_KEY"] = os.urandom(24)
     app.config["UPLOAD_DIR"] = os.path.join(
         os.path.dirname(os.path.realpath(__file__)), "upload"
     )
@@ -66,6 +84,7 @@ def create_app():
 
 
 application = create_app()
+apk_context_storage = {}
 
 
 def check_if_valid_file_name(file_name):
@@ -99,6 +118,118 @@ def home():
 @application.route("/results", methods=["GET"], strict_slashes=False)
 def results():
     return render_template("results.html")
+
+
+@application.route("/chatbot", methods=["GET"], strict_slashes=False)
+def chatbot_page():
+    return render_template("chatbot.html")
+
+
+@application.route("/chatbot", methods=["POST"], strict_slashes=False)
+def chatbot():
+    message = request.form.get("message", "")
+    file = request.files.get("file")
+    
+    # Use remote_addr as a simple session key for local usage
+    session_id = request.remote_addr
+    
+    if file and check_if_valid_file_name(file.filename):
+        filename = secure_filename(file.filename)
+        file_path = os.path.join(
+            application.config["UPLOAD_DIR"],
+            "{0}_{1}".format(time.strftime("%H-%M-%S_%d-%m-%Y"), filename),
+        )
+        file.save(file_path)
+
+        rid = RiskInDroid()
+        permissions = rid.get_permission_json(file_path)
+        risk_score = rid.calculate_risk(rid.get_feature_vector_from_json(permissions))
+        md5 = md5sum(file_path)
+        
+        # Build strict context for RAG
+        context = f"Filename: {filename}\n"
+        context += f"MD5: {md5}\n"
+        context += f"Risk Score: {risk_score:.2f} / 100\n\n"
+        
+        all_perms = set()
+        for cat in ["declared", "requiredAndUsed", "requiredButNotUsed", "notRequiredButUsed"]:
+            all_perms.update(permissions.get(cat, []))
+        
+        context += "Raw Permission Metadata for AI Synthesis:\n"
+        for perm in all_perms:
+            if perm in info_json:
+                p_info = info_json[perm]
+                context += f"[{perm}] Description: {p_info.get('description', '')} Recommendations: {' '.join(p_info.get('recommendations', []))} Alternatives: {' '.join(p_info.get('safe_alternatives', []))}\n"
+
+        context += "\nRiskInDroid Categorized Permission Lists:\n"
+        for cat in ["declared", "requiredAndUsed", "requiredButNotUsed", "notRequiredButUsed"]:
+            perms = permissions.get(cat, [])
+            label = cat.replace("requiredAndUsed", "Required and Used").replace("requiredButNotUsed", "Required but Not Used").replace("notRequiredButUsed", "Not Required but Used (Ghost)").capitalize()
+            context += f"{label}({len(perms)} permissions):\n"
+            for p in perms:
+                context += f"{p}\n"
+            context += "\n"
+        
+        # Store context in memory
+        apk_context_storage[session_id] = context
+    
+    # Retrieve last analyzed APK context for this session
+    context = apk_context_storage.get(session_id, "")
+
+    if not context and not message:
+        return jsonify({"response": "Please type a question or upload an APK to get started."}), 400
+
+    try:
+        if context:
+            system_prompt = (
+                "You are CODEZEN AI, an Advanced RAG-based Security Auditor. Your task is to provide a clean, professionally formatted security audit report using Markdown.\n\n"
+                "### **STRICT RULES**:\n"
+                "1. ONLY use the information provided in the Context below. DO NOT use example names like 'example.exe', 'example.apk', or 'malicious_app.apk'.\n"
+                "2. If the Context says the filename is 'Facebook_Lite...', use THAT EXACT filename.\n"
+                "3. If you do not see a specific piece of information in the context, do not make it up.\n"
+                "4. NEVER use placeholders in your final response.\n\n"
+                "Structure your response EXACTLY as follows:\n\n"
+                "### **Security Audit Summary**\n"
+                "- **Filename**: `[Exact Filename from Context]`\n"
+                "- **MD5**: `[Exact MD5 from Context]`\n"
+                "- **Risk Score**: **[Exact Risk Score from Context] / 100**\n\n"
+                "#### **🔍 Risk Analysis & Description**\n"
+                "[Provide a bulleted list of security implications based ONLY on the detected permissions and metadata from Context.]\n\n"
+                "#### **🛡️ Actionable Recommendations**\n"
+                "[Provide a bulleted list of specific actionable steps from the Context metadata.]\n\n"
+                "#### **💡 Safe Alternatives**\n"
+                "- [Provide a bulleted list of **ACTUAL APPLICATION NAMES** (e.g., Firefox, Signal, Amaze File Manager, DuckDuckGo) found in the Alternatives metadata. DO NOT provide generic advice like 'use system apps'; list the specific names of the alternative apps provided in the context.]\n\n"
+
+                "#### **📊 Permission Breakdown**\n"
+                "**1. Declared ([Count] permissions)**\n"
+                "- [Bullet points from Context]\n\n"
+                "**2. Required and Used (Exploited) ([Count] permissions)**\n"
+                "- [Bullet points from Context]\n\n"
+                "**3. Required but Not Used (Useless) ([Count] permissions)**\n"
+                "- [Bullet points from Context]\n\n"
+                "**4. Not Required but Used (Ghost) ([Count] permissions)**\n"
+                "- [Bullet points from Context]\n\n"
+                "DO NOT add any conversational filler."
+            )
+            user_prompt = f"Context:\n{context}\n\nUser Message: {message}" if message else f"Context:\n{context}\n\nPlease provide the full security audit summary."
+        else:
+            system_prompt = (
+                "You are CODEZEN AI, a security-focused assistant. Answer the user's questions clearly and directly."
+                " If the user asks about Android app permissions, provide general guidance on permissions, risks, and safe practices."
+            )
+            user_prompt = message
+
+        completion = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt}
+            ]
+        )
+        response_text = completion.choices[0].message.content
+        return jsonify({"response": response_text})
+    except Exception as e:
+        return jsonify({"response": f"Error generating insights: {str(e)}"}), 500
 
 
 @application.route("/upload", methods=["POST"], strict_slashes=False)
