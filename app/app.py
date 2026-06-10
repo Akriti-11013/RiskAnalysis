@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import re
 import subprocess
 import time
 import json
@@ -93,6 +94,81 @@ def check_if_valid_file_name(file_name):
     )
 
 
+def is_greeting(message):
+    if not message:
+        return False
+    return bool(
+        re.search(
+            r"\b(hi|hii|hello|hey|hiya|yo|good morning|good afternoon|good evening)\b",
+            message,
+            re.I,
+        )
+    )
+
+
+def contains_explicit_context_reference(message):
+    if not message:
+        return False
+
+    msg = message.lower()
+    explicit_context_phrases = [
+        "this apk",
+        "this app",
+        "uploaded apk",
+        "uploaded app",
+        "current apk",
+        "current app",
+        "this application",
+        "the uploaded app",
+        "this file",
+        "current file",
+        "this package",
+        "current package",
+    ]
+    return any(phrase in msg for phrase in explicit_context_phrases)
+
+
+def asks_for_risk_score(message):
+    if not message:
+        return False
+    msg = message.lower()
+    risk_phrases = [
+        "give me risk score",
+        "what is the risk score",
+        "risk score of this apk",
+        "risk score of this app",
+        "risk of this apk",
+        "risk of this app",
+        "score of this apk",
+        "score of this app",
+    ]
+    return any(phrase in msg for phrase in risk_phrases) and (
+        contains_explicit_context_reference(msg) or "this apk" in msg or "this app" in msg
+    )
+
+
+def asks_for_full_analysis(message):
+    if not message:
+        return False
+    msg = message.lower()
+    analysis_phrases = re.search(
+        r"\b(full analysis|entire analysis|complete analysis|detailed analysis|complete report|full report|full audit|complete audit)\b",
+        msg,
+    )
+    return bool(analysis_phrases) and contains_explicit_context_reference(msg)
+
+
+def is_contextual_chat(message):
+    if not message:
+        return False
+
+    msg = message.lower()
+    if is_greeting(msg):
+        return False
+
+    return contains_explicit_context_reference(msg)
+
+
 @application.after_request
 def add_cache_header(response):
     response.headers["Cache-Control"] = (
@@ -175,49 +251,62 @@ def chatbot():
     
     # Retrieve last analyzed APK context for this session
     context = apk_context_storage.get(session_id, "")
+    is_file_upload = file and check_if_valid_file_name(file.filename)
+    use_context = False
+
+    if is_file_upload:
+        use_context = True
+    elif context and message and contains_explicit_context_reference(message):
+        use_context = True
 
     if not context and not message:
         return jsonify({"response": "Please type a question or upload an APK to get started."}), 400
 
     try:
-        if context:
-            system_prompt = (
-                "You are CODEZEN AI, an Advanced RAG-based Security Auditor. Your task is to provide a clean, professionally formatted security audit report using Markdown.\n\n"
-                "### **STRICT RULES**:\n"
-                "1. ONLY use the information provided in the Context below. DO NOT use example names like 'example.exe', 'example.apk', or 'malicious_app.apk'.\n"
-                "2. If the Context says the filename is 'Facebook_Lite...', use THAT EXACT filename.\n"
-                "3. If you do not see a specific piece of information in the context, do not make it up.\n"
-                "4. NEVER use placeholders in your final response.\n\n"
-                "Structure your response EXACTLY as follows:\n\n"
-                "### **Security Audit Summary**\n"
-                "- **Filename**: `[Exact Filename from Context]`\n"
-                "- **MD5**: `[Exact MD5 from Context]`\n"
-                "- **Risk Score**: **[Exact Risk Score from Context] / 100**\n\n"
-                "#### **🔍 Risk Analysis & Description**\n"
-                "[Provide a bulleted list of security implications based ONLY on the detected permissions and metadata from Context.]\n\n"
-                "#### **🛡️ Actionable Recommendations**\n"
-                "[Provide a bulleted list of specific actionable steps from the Context metadata.]\n\n"
-                "#### **💡 Safe Alternatives**\n"
-                "- [Provide a bulleted list of **ACTUAL APPLICATION NAMES** (e.g., Firefox, Signal, Amaze File Manager, DuckDuckGo) found in the Alternatives metadata. DO NOT provide generic advice like 'use system apps'; list the specific names of the alternative apps provided in the context.]\n\n"
-
-                "#### **📊 Permission Breakdown**\n"
-                "**1. Declared ([Count] permissions)**\n"
-                "- [Bullet points from Context]\n\n"
-                "**2. Required and Used (Exploited) ([Count] permissions)**\n"
-                "- [Bullet points from Context]\n\n"
-                "**3. Required but Not Used (Useless) ([Count] permissions)**\n"
-                "- [Bullet points from Context]\n\n"
-                "**4. Not Required but Used (Ghost) ([Count] permissions)**\n"
-                "- [Bullet points from Context]\n\n"
-                "DO NOT add any conversational filler."
-            )
-            user_prompt = f"Context:\n{context}\n\nUser Message: {message}" if message else f"Context:\n{context}\n\nPlease provide the full security audit summary."
+        if use_context and context:
+            if is_file_upload and not message:
+                system_prompt = (
+                    "You are CODEZEN AI, an Advanced RAG-based Security Auditor. "
+                    "A new APK has been uploaded. Summarize the file's risk, permissions, and key findings using only the context below. "
+                    "Do not invent any details beyond the APK context."
+                )
+                user_prompt = f"Context:\n{context}\n\nUser Message: Please summarize the uploaded APK."
+            elif asks_for_risk_score(message):
+                system_prompt = (
+                    "You are CODEZEN AI, an Advanced RAG-based Security Auditor. "
+                    "The user wants ONLY the risk score for the APK in the provided context. "
+                    "Answer with a single concise sentence or numeric value, and do not add a full audit or extra description."
+                )
+                user_prompt = f"Context:\n{context}\n\nUser Message: {message}"
+            elif asks_for_full_analysis(message):
+                system_prompt = (
+                    "You are CODEZEN AI, an Advanced RAG-based Security Auditor. "
+                    "The user asked for the entire analysis. Provide a clean, professionally formatted security audit report using only the context below. "
+                    "Include filename, MD5, risk score, risk analysis, actionable recommendations, safe alternatives, and a permission breakdown."
+                )
+                user_prompt = f"Context:\n{context}\n\nUser Message: {message}"
+            else:
+                system_prompt = (
+                    "You are CODEZEN AI, an Advanced RAG-based Security Auditor. "
+                    "Use only the provided context to answer the user's question clearly and directly. "
+                    "If the user asks about this APK's permissions or risk, base your answer strictly on the context. "
+                    "If the user asks for a general or unrelated question, answer in a general way without inventing details from the APK."
+                )
+                user_prompt = f"Context:\n{context}\n\nUser Message: {message}"
         else:
-            system_prompt = (
-                "You are CODEZEN AI, a security-focused assistant. Answer the user's questions clearly and directly."
-                " If the user asks about Android app permissions, provide general guidance on permissions, risks, and safe practices."
-            )
-            user_prompt = message
+            if is_greeting(message):
+                system_prompt = (
+                    "You are CODEZEN AI, a friendly and helpful assistant. "
+                    "Answer greetings naturally and politely."
+                )
+                user_prompt = message
+            else:
+                system_prompt = (
+                    "You are CODEZEN AI, a security-focused assistant. "
+                    "Answer the user's questions clearly and directly. "
+                    "If the question is about Android permissions or app risk, provide general guidance without assuming a specific APK."
+                )
+                user_prompt = message
 
         completion = client.chat.completions.create(
             model="llama-3.3-70b-versatile",

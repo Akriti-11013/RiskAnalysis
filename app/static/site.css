@@ -279,13 +279,46 @@ html, body, .container, .container-fluid {
     padding: 14px 28px;
     font-weight: 600;
     min-width: 180px;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: linear-gradient(135deg, #38bdf8, #0ea5e9);
     border: none;
     color: #fff;
-    box-shadow: 0 18px 40px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 18px 40px rgba(56, 189, 248, 0.35);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.hero-actions .btn.hero-btn,
+.hero-actions .btn.btn-primary,
+.hero-actions a.btn,
+.hero-actions button.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 18px 40px rgba(56, 189, 248, 0.38) !important;
+    text-decoration: none !important;
+    line-height: 1.2;
+}
+
+.hero-actions a.btn:hover,
+.hero-actions a.btn:focus,
+.hero-actions button.btn:hover,
+.hero-actions button.btn:focus,
+.hero-actions .btn.hero-btn:hover,
+.hero-actions .btn.hero-btn:focus,
+.hero-actions .btn.btn-primary:hover,
+.hero-actions .btn.btn-primary:focus {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 22px 50px rgba(56, 189, 248, 0.45) !important;
 }
 
 .btn.btn-outline {
